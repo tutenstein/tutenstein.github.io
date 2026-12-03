@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1026">
+<title>Orbit Hop — Veri silme</title>
+<link rel="icon" href="icon.png" type="image/png">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 16px 64px;
+  background: #0b1026 linear-gradient(160deg, #1d2a70 0%, #0b1026 70%) fixed;
+  color: #e8ebff;
+  font: 16px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+main {
+  max-width: 760px; margin: 0 auto; padding: 32px 28px;
+  background: rgba(16, 22, 60, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px;
+}
+h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 32px 0 8px; color: #ffd166; }
+p, li { color: #d5daf5; }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+a { color: #8fd3ff; }
+em { color: #a9b0d8; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.nav a {
+  padding: 8px 14px; border-radius: 10px; text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18); color: #e8ebff; font-weight: 700;
+}
+.nav a.on { background: #4d96ff; border-color: #4d96ff; color: #06102e; }
+.table { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td {
+  border: 1px solid rgba(255, 255, 255, 0.14); padding: 8px 10px;
+  text-align: left; vertical-align: top;
+}
+th { background: rgba(255, 255, 255, 0.06); }
+.hero { text-align: center; }
+.hero img { width: 128px; height: 128px; border-radius: 28px; }
+.hero p { font-size: 18px; }
+footer { margin-top: 40px; font-size: 13px; color: #a9b0d8; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="index.html">Orbit Hop</a><a href="gizlilik.html">Gizlilik</a><a href="kosullar.html">Koşullar</a><a href="support.html#tr">Destek</a><a href="delete-data.html">English</a></nav>
+<h1>Orbit Hop — Veri silme</h1>
+<p><em>Son güncelleme: 3 Aralık 2026</em></p>
+<p>Bu sayfa, <strong>Orbit Hop</strong> (iOS ve Android) kopyana bağlı verilerin silinmesini <strong>Tutenstein Games</strong>'ten nasıl isteyeceğini anlatır. Oyunda hesap yoktur ve kendi sunucumuz bulunmaz; bu yüzden silinecek çok az veri vardır ve çoğunu kendin kaldırabilirsin.</p>
+<h2>Silme talebi nasıl yapılır</h2>
+<ol><li>Orbit Hop'u aç ve <strong>Ayarlar → Verilerimi sil</strong> bölümüne gir.</li><li>Orada görünen <strong>kurulum kimliğini</strong> kopyala.</li><li><strong><a href="mailto:metinozetle@gmail.com">metinozetle@gmail.com</a></strong> adresine <strong>"Orbit Hop veri silme"</strong> konulu bir e-posta gönder ve kimliği mesaja yapıştır.</li></ol>
+<p>Bu kimliğe bağlı analitik verilerini siler ve 30 gün içinde e-postayla onaylarız. E-posta adresini yalnızca talebini yanıtlamak için kullanırız.</p>
+<p>Ekranda cihazında analitiğin kapalı olduğu yazıyorsa sana bağlı analitik verisi yoktur, silinecek bir şey de yoktur.</p>
+<h2>Kendin silebileceklerin</h2>
+<ul><li><strong>Oyun ilerlemesi</strong> (en iyi skor, yıldız tozu, tasarımlar, ayarlar) yalnızca cihazında saklanır. Oyunu kaldırmak ya da telefon ayarlarından verilerini temizlemek bunları hemen siler.</li><li><strong>Reklam kimliği:</strong> Android Ayarlar → Google → Reklamlar bölümünden sıfırla ya da sil; iOS'ta Ayarlar → Gizlilik ve Güvenlik → Takip bölümünden takibi kapat. Böylece reklamlar önceki etkinliğinle ilişkilendirilemez.</li><li><strong>İzin tercihleri:</strong> Ayarlar → Gizlilik seçenekleri bölümünden istediğin zaman değiştirebilirsin.</li></ul>
+<h2>Talep üzerine silinenler</h2>
+<ul><li>Kurulum kimliğine bağlı Firebase için Google Analytics olayları ve özellikleri (ör. oynanan turlar, skorlar, izlenen reklamlar, yapılan satın alımlar).</li></ul>
+<h2>Saklananlar ve süreleri</h2>
+<ul><li><strong>Çökme raporları</strong> (Firebase Crashlytics) yukarıdaki kurulum kimliğine bağlı değildir; 90 gün sonra kendiliğinden silinir.</li><li><strong>Talep üzerine silinmemiş analitik verileri</strong> en fazla 14 ay sonra kendiliğinden silinir.</li><li><strong>Satın alma kayıtlarını</strong> Apple ya da Google mağaza hesabında tutar. Ödeme bilgilerini hiç görmeyiz ve bu kayıtları silemeyiz; bunun için App Store ya da Google Play hesabını kullan.</li><li>Bir kurulumla ilişkilendirilemeyen <strong>toplu istatistikler</strong> (ör. günlük toplam tur sayısı) saklanır.</li></ul>
+<p>Ayrıntılar: <a href="gizlilik.html">Gizlilik politikası</a>.</p>
+<footer>© 2026 Tutenstein Games · <a href="mailto:metinozetle@gmail.com">metinozetle@gmail.com</a></footer>
+</main>
+</body>
+</html>
