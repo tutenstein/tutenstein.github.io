@@ -300,6 +300,7 @@ strong { font-weight: 650; }
 .hero-links .icon { width: 17px; height: 17px; }
 
 .portrait { margin: 0; }
+.portrait picture { display: contents; }
 .portrait img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
   border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface-2);
