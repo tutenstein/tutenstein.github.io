@@ -1,276 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  
-
- <title>Computer Vision-based Disease Detection for the Abdominal Region</title>
-
-
-
- <meta property="og:locale" content="en-US">
-  <meta property="og:site_name" content="Salih Enes Metin">
-  <meta property="og:title" content="Computer Vision-based Disease Detection for the Abdominal Region">
-  
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title>Disease Detection in Abdominal CT (Teknofest Finalist) – Salih Enes Metin</title>
+  <meta name="description" content="A YOLOv4 detector with a ResNet-50 backbone for seven acute abdominal conditions on CT, built by the Spica AI team for the Teknofest 2022 AI in Health Competition: 80.73% test mAP, finalist.">
+  <meta name="author" content="Salih Enes Metin">
   <link rel="canonical" href="https://tutenstein.github.io/computer-vision-based-disease-detection-for-abdominal-region/">
+  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Salih Enes Metin">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://tutenstein.github.io/computer-vision-based-disease-detection-for-abdominal-region/">
-  
-  
-    <script type="application/ld+json">
-      {
-        "@context": "http://schema.org",
-        "@type": "Person",
-        "name": "Salih Enes Metin",
-        "url": "https://tutenstein.github.io",
-        "sameAs": null
-      }
-      </script>
-  
-  <link href="https://tutenstein.github.io/feed.xml" type="application/atom+xml" rel="alternate" title="Salih Enes Metin feed">
-  <meta content="A study on the use of artificial intelligence (AI) in medical image analysis is discussed in the project. Challenges in using AI for medical image analysis, including the need for large amounts of high-quality data and the complexity of the diagnostic process, are mentioned." name="description">
-  <meta content="Deep learning, abdomen, medical image analysis, artificial intelligence" name="keywords">
+  <meta property="og:title" content="Disease detection in abdominal CT – Teknofest AI in Health finalist">
+  <meta property="og:description" content="YOLOv4 with a ResNet-50 backbone for seven acute abdominal conditions: 80.73% test mAP.">
+  <meta property="og:image" content="https://tutenstein.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Favicons -->
-  <link rel="shortcut icon" type="image/x-icon" href="../assets/img/1679219322.ico">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 
-  <!-- Vendor CSS Files -->
-  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="../assets/css/style.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: iPortfolio
-  * Updated: Mar 10 2023 with Bootstrap v5.2.3
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=JetBrains+Mono:wght@400..500&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="../assets/img/salih-enes.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Salih Enes Metin</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://github.com/tutenstein" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
-          <a href="https://medium.com/@salih.metin" target="_blank" rel="noopener noreferrer" class="medium"><i class="bx bxl-medium"></i></a>
-          <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Salih Enes Metin, home">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span>Salih Enes Metin</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-          <li><a href="../" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="../#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>CV</span></a></li>
-          <li><a href="../#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Projects</span></a></li>
-          <li><a href="../#blog" class="nav-link scrollto"><i class="bx bxs-archive"></i> <span>Blog</span></a></li>
-          <li><a href="../#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
-
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#products">Products</a></li>
+          <li><a href="../#skills">Skills</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#freelance">Freelance</a></li>
+          <li><a href="../#contact">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn--primary" href="../assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf">Download CV</a></li>
         </ul>
-      </nav><!-- .nav-menu -->
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="../assets/img/icons.svg#i-moon"></use></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="../assets/img/icons.svg#i-sun"></use></svg>
+      </button>
+      <a class="btn btn--secondary btn--sm header-cta" href="../assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf">
+        <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-download"></use></svg>CV
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="../assets/img/icons.svg#i-menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="../assets/img/icons.svg#i-close"></use></svg>
+      </button>
     </div>
-  </header><!-- End Header -->
+  </header>
 
   <main id="main">
-
-    <!-- ======= Breadcrumbs ======= -->
-    <section id="breadcrumbs" class="breadcrumbs">
+    <header class="cs-hero">
       <div class="container">
-
-        <div class="d-flex justify-content-between align-items-center">
-          <h2>Computer Vision-based Disease Detection for the Abdominal Region</h2>
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li>Project Details</li>
-          </ol>
+        <ol class="breadcrumb">
+          <li><a href="../">Home</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li aria-current="page">Case study</li>
+        </ol>
+        <p class="kicker"><span>Medical imaging</span><span class="dot" aria-hidden="true"></span><span>Teknofest finalist</span><span class="dot" aria-hidden="true"></span><span>2022</span></p>
+        <h1>Disease detection in abdominal CT</h1>
+        <p class="cs-lede">A YOLOv4 detector with a ResNet-50 backbone that finds seven acute abdominal conditions on contrasted and non-contrasted CT. It was built by Spica AI, the team I founded and led, for the Teknofest 2022 AI in Health Competition, where we reached the final.</p>
+        <dl class="figures cs-figures">
+          <div><dt>test mAP@0.5</dt><dd>80.73%</dd></div>
+          <div><dt>precision / recall</dt><dd>0.80 / 0.82</dd></div>
+          <div><dt>conditions detected</dt><dd>7</dd></div>
+          <div><dt>annotated slices used</dt><dd>36,119</dd></div>
+        </dl>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Team lead, Spica AI</dd></div>
+          <div><dt>Competition</dt><dd>Teknofest 2022 AI in Health, finalist</dd></div>
+          <div><dt>Data</dt><dd>Ministry of Health CT: 1,182 patients, 357,405 slices</dd></div>
+          <div><dt>Stack</dt><dd>YOLOv4 on Darknet, ResNet-50, DICOM data generator</dd></div>
+        </dl>
+        <div class="cs-actions">
+          <a class="btn btn--secondary" href="../assets/img/events/teknofest.jpg" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-award"></use></svg>Finalist certificate</a>
         </div>
-
       </div>
-    </section><!-- End Breadcrumbs -->
+    </header>
 
-    <!-- ======= Portfolio Details Section ======= -->
-    <section id="portfolio-details" class="portfolio-details">
-      <div class="container">
+    <div class="cs-body">
+      <article class="container">
+        <div class="prose">
+          <h2>Overview</h2>
+          <p>AI can help radiologists read CT faster and more consistently, but medical images are hard to learn from: labelled data is scarce, scans are large and the diagnostic process is complex. For the competition we built a model that localises and classifies seven acute abdominal conditions on CT slices, using a dataset provided by the Ministry of Health.</p>
 
-        <div class="row gy-4">
+          <h2>Data</h2>
+          <p>The dataset contains CT images of 1,182 patients: 357,405 slices, of which 38,236 are marked and 5,348 are start/end slices without coordinates. The original labels covered 17 classes of very different sizes, from 9,009 slices of abdominal aortic aneurysm down to 75 slices of calcified diverticulum.</p>
+          <p>So many unevenly sized classes would have complicated everything downstream, so we merged some and removed others. The edited set has 36,119 marked slices (5,191 of them start/end slices) in seven classes: no finding (4,111), acute appendicitis (5,991), acute cholecystitis (5,153), acute pancreatitis (7,121), kidney stone (2,768), acute diverticulitis (1,152) and aortic aneurysm (9,823).</p>
+          <div class="fig-row">
+            <figure class="fig-natural">
+            <img src="../assets/img/project/figure-10.png" width="386" height="373" alt="Bar chart of slices per class across the original 17 classes" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 1.</strong> Slices per class in the original 17-class dataset.</figcaption>
+          </figure>
+            <figure class="fig-natural">
+            <img src="../assets/img/project/figure-11.png" width="425" height="372" alt="Bar chart of slices per class across the edited 7 classes" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 2.</strong> Slices per class after merging and removing classes.</figcaption>
+          </figure>
+          </div>
 
-          <div class="col-lg-8">
-            <div class="section-title">
-              <p><strong>Summary</strong></p>
+          <h2>Approach</h2>
+          <h3>A memory-efficient DICOM pipeline</h3>
+          <p>Shrinking the dataset until it fitted in memory threw away much of the detail in each scan. Instead we wrote a data generator that reads slices from disk as training needs them, converts DICOM images to arrays and applies the preprocessing on the fly, which kept full-resolution data within the memory budget.</p>
 
-              <p>&nbsp; &nbsp;A study on the use of artificial intelligence (AI) in medical image analysis is discussed in the project. Challenges in using AI for medical image analysis, including the need for large amounts of high-quality data and the complexity of the diagnostic process, are mentioned. A dataset provided by the Ministry of Health, which included CT scan images from 1,182 patients, containing a total of 357,405 image slices, was used in the study. The images were divided into 17 different classes, each representing a different health condition. The number of classes was reduced to seven by combining some and removing others.</p>
-              <br>
-              <p>&nbsp; &nbsp;Convolutional neural networks (CNNs) were used to analyze the images and classify them into their respective health conditions. The CNNs were trained on a subset of the dataset and tested on the remaining images. The authors report that their approach achieved high accuracy in classifying the images, outperforming previous studies on the same dataset.</p>
-              <br>
-              <p>&nbsp; &nbsp;It is suggested that their approach could be used to assist radiologists in diagnosing health conditions more accurately and efficiently. However, it is also cautioned that further research is needed to validate the approach and ensure its safety and effectiveness in clinical settings.</p>
-              <br>
-              <p><strong>1. Methods</strong></p>
-              
-              <ol>
-                <li><strong>Yolo</strong><br />
-                &nbsp; &nbsp; In our research on YOLO architecture, we found that this architecture is a method that uses convolutional neural networks (CNNs). One of the important features of convolutional neural networks is reducing the number of parameters, which drew our attention to this method. The reduction in parameters causes the model to produce results faster, making the YOLO architecture one of the models we can use well. The YOLO architecture provides us with speed, high success rate, and excellent learning capacity. Additionally, with the bounding box regression and intersection over union (IoU)-based loss function in YOLOv4, the learning capacity of the model improves. As a result, it has been determined that the model will be successful in classification and localization.</li>
-                <li><strong>Resnet</strong><br />
-                &nbsp; &nbsp;In our research on ResNet architecture, we realized that it is quite difficult to train very deep neural networks due to the problem of vanishing/exploding gradients. However, the ResNet building block structure allows us to create deeper layer neural networks, solving this problem. Therefore, we decided to use ResNet in our model, thinking that it would increase the model&#39;s success by going deeper and extracting more features.</li>
-              </ol>
-              
-              <p><strong>2. Approches&nbsp;</strong></p>
-              <br>
-              <p>&nbsp; &nbsp; When we reduced the dataset provided to us by the Ministry of Health to a size that could be processed in memory, we noticed that many of the features of the tomography image were lost. We investigated a method of using a &quot;data generator&quot; class, which would allow us to read the images while they were in motion when they were used for training. By reading the images while they were in motion, we saved memory. We customized this class structure by adding various functions such as image preprocessing layers and converting the tomography image to an array by using DICOM.<br />
-                <br>
-                &nbsp; &nbsp;We had a difficult time deciding between the YOLOv4 and ResNet models we were considering using. Both models had similar success rates. We had read in several articles before that another model was used as a backbone in YOLO and then YOLO classification was done. Based on our tests and observations, we discovered that the ResNet50 model was a good feature extractor. As a result, we decided to use a YOLO model with ResNet50 as the backbone. We created the model architecture again by using the ResNet50 model in the part of the YOLO model that extracts features. We can see this in Figure I.</p>
-              <div class="img-with-text">
-                <img src="../assets/img/project/yolo_resnet.png" alt="" class="responsive-img">
-                <p><em><strong>Figure I:</strong> Illustration of the part where ResNet will be added on the YOLO model[3]</em></p>
-              </div>
-              <p>&nbsp; &nbsp;After completing the model architecture, we changed the default parameters on the model to make it better able to recognize the training set given to us. Instead of using Tanh and sigmoid functions for activation functions, we used a combination of ReLU and Mish functions. This allowed us to avoid the problem of vanishing gradients that can occur in deep-layer models. While ReLU reduced the computational complexity and made the optimization process much faster, Mish increased the model&#39;s information storage and discriminative capacity. [4] The reason for this is that Mish has negative derivatives at some points and positive derivatives at others, rather than having all positive or all negative derivatives. [5]</p>
-              <div class="figure-2">
-              <div class="img-with-text">
-                <img src="../assets/img/project/figure_2.png" alt="">
-                <p><em><strong>Figure II:</strong> Graphs of activation functions</em></p>
+          <h3>Choosing the backbone</h3>
+          <p>We compared ResNet50, ResNet101 and ResNet152 as classifiers on the labelled slices, with a random 80/20 split, 50 epochs, batch size 64, categorical cross-entropy and RMSprop. ResNet50 was best on every metric.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Model</th><th class="num">F1</th><th class="num">Accuracy</th><th class="num">Recall</th><th class="num">Precision</th></tr></thead>
+              <tbody>
+                <tr class="highlight"><td>ResNet50</td><td class="num">0.95</td><td class="num">0.96</td><td class="num">0.95</td><td class="num">0.96</td></tr>
+                <tr><td>ResNet101</td><td class="num">0.94</td><td class="num">0.94</td><td class="num">0.93</td><td class="num">0.95</td></tr>
+                <tr><td>ResNet152</td><td class="num">0.92</td><td class="num">0.93</td><td class="num">0.92</td><td class="num">0.94</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption"><strong>Table 1.</strong> ResNet variants as slice classifiers.</p>
+          <div class="fig-row">
+            <figure class="fig-natural">
+            <img src="../assets/img/project/figure-5.png" width="383" height="319" alt="ResNet50 training curves for accuracy and loss" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 3.</strong> ResNet50 training curves.</figcaption>
+          </figure>
+            <figure class="fig-natural">
+            <img src="../assets/img/project/figure-4.png" width="347" height="333" alt="ResNet50 test results" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 4.</strong> ResNet50 test results.</figcaption>
+          </figure>
+          </div>
+
+          <h3>YOLOv4 with a ResNet-50 backbone</h3>
+          <p>On their own, YOLOv4 and ResNet performed similarly, and our tests showed ResNet50 to be a strong feature extractor. We therefore combined them: ResNet50, with its classifier layers removed, became the feature extractor, and YOLOv4's detection layers were connected to its last convolutional layer. The two were joined in Darknet, the open-source neural-network framework written in C.</p>
+          <figure>
+            <img src="../assets/img/project/yolo_resnet.png" width="792" height="335" alt="Diagram of the YOLO architecture with ResNet50 as the feature extractor" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 5.</strong> Where ResNet50 replaces the feature-extraction part of YOLO.</figcaption>
+          </figure>
+          <p>Training used YOLOv4's loss, which combines classification, confidence and IoU terms, so the model learns classification and localisation together. We also used ResNet variants from the original to the fully pre-activated residual block, which let gradients flow through the shortcut connections without being blocked, so the network can extract more features without memorising.</p>
+          <div class="fig-row">
+            <figure class="fig-natural">
+            <img src="../assets/img/project/figure-6.png" width="697" height="317" alt="Residual block variants of ResNet" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 6.</strong> Residual block variants of ResNet.</figcaption>
+          </figure>
+            <figure class="fig-natural">
+            <img src="../assets/img/project/figure-7.png" width="730" height="428" alt="The YOLOv4 loss function" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 7.</strong> The YOLOv4 loss function.</figcaption>
+          </figure>
+          </div>
+          <p>Instead of tanh and sigmoid we used a combination of ReLU and Mish activations to avoid vanishing gradients in the deeper network: ReLU keeps computation cheap and optimisation fast, while Mish, whose derivative is negative in places and positive in others, increases the model's capacity to retain information and separate classes.</p>
+          <div class="fig-row">
+            <figure class="fig-natural">
+            <img src="../assets/img/project/figure_2.png" width="256" height="221" alt="Plots of common activation functions" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 8.</strong> Common activation functions.</figcaption>
+          </figure>
+            <figure class="fig-natural">
+            <img src="../assets/img/project/figure3.png" width="256" height="221" alt="Plot of the Mish activation function" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 9.</strong> The Mish activation function.</figcaption>
+          </figure>
+          </div>
+
+          <h3>Training</h3>
+          <p>Bounding boxes were taken from the annotation spreadsheet and rescaled to YOLO's format. The data was split 80/20 into training and test sets; because the annotations had no “no detection” label, we added slices without findings to the test set at a 1:7 ratio.</p>
+          <p>The learning rate was the most sensitive hyperparameter. After runs at 0.1, 0.01, 0.001 and 0.0001 we chose 0.001 and set the remaining parameters from the literature. The best weights were saved every 1,000 iterations.</p>
+          <figure class="fig-natural">
+            <img src="../assets/img/project/figure-8.png" width="607" height="490" alt="YOLOv4 training mAP and loss curves" loading="lazy" decoding="async">
+            <figcaption><strong>Figure 10.</strong> YOLOv4 training: mAP and loss over iterations.</figcaption>
+          </figure>
+
+          <h2>Results</h2>
+          <p>The best weights reached <strong>80.73% mAP@0.5</strong> on the test set. At a confidence threshold of 0.25, precision was 0.80, recall 0.82 and F1 0.81, with an average IoU of 75%.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Class</th><th class="num">AP</th><th class="num">TP</th><th class="num">FP</th></tr></thead>
+              <tbody>
+                <tr><td>No finding</td><td class="num">78.3%</td><td class="num">723</td><td class="num">204</td></tr>
+                <tr><td>Acute appendicitis</td><td class="num">85.1%</td><td class="num">810</td><td class="num">143</td></tr>
+                <tr><td>Acute cholecystitis</td><td class="num">75.7%</td><td class="num">246</td><td class="num">82</td></tr>
+                <tr><td>Acute pancreatitis</td><td class="num">84.4%</td><td class="num">780</td><td class="num">149</td></tr>
+                <tr><td>Kidney stone</td><td class="num">80.2%</td><td class="num">472</td><td class="num">119</td></tr>
+                <tr><td>Acute diverticulitis</td><td class="num">74.8%</td><td class="num">175</td><td class="num">62</td></tr>
+                <tr><td>Aortic aneurysm</td><td class="num">86.6%</td><td class="num">1,045</td><td class="num">171</td></tr>
+                <tr class="highlight"><td>All classes (confidence 0.25)</td><td class="num">mAP 80.73%</td><td class="num">4,251</td><td class="num">930</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption"><strong>Table 2.</strong> Average precision per class on the test set, IoU threshold 50%. There were 542 false negatives in total.</p>
+          <details>
+            <summary>Raw Darknet evaluation output</summary>
+            <div class="details-body">
+              <figure>
+            <img src="../assets/img/project/figure-9.png" width="732" height="300" alt="Darknet evaluation output with per-class average precision and overall mAP of 80.73%" loading="lazy" decoding="async">
+            <figcaption>Per-class AP, precision, recall and mAP as reported by Darknet. Class names are in Turkish.</figcaption>
+          </figure>
             </div>
-          </div>
-          <div class="figure-3">
-            <div class="img-with-text">
-              <img src="../assets/img/project/figure3.png" alt="">
-              <p><em><strong>Figure III:</strong> Graphs of Mish activation functions</em></p>
-          </div>
-          </div>
-          <p><strong>3. Results and Review</strong></p>
-          <p>&nbsp; &nbsp;There are three successful approaches of the ResNet model, which are ResNet50, ResNet101, and ResNet152. In the given data, only labeled data was randomly split into an 80-20 ratio. The split data was tested with 50 epochs, batch size of 64, categorical cross-entropy as the loss function, and Rmsprop as the optimization algorithm. The results of the tests are shown in Table 1.</p>
-          <div class="figure-3">
-            <div class="img-with-text">
-              <img src="../assets/img/project/table-1.png" alt="">
-              <p><em><strong>Table I:</strong> Comparison of ResNet models on different success metrics</em></p>
-          </div>
-          </div>
-          <br>
-          <p>&nbsp; &nbsp;Upon examining Table 1, it is observed that the model that performed the best was ResNet50. The highest training success rate we achieved from the models was calculated as 96.4%. The success metrics of the ResNet50 model, which achieved the best performance, are shown in the training graph in Figure IV, and the model&#39;s test results and table are shown in Figure V.</p>
-          <div class="figure-2">
-            <div class="img-with-text">
-              <img src="../assets/img/project/figure-5.png" alt="">
-              <p><em><strong>Figure IV:</strong> Training graph of the performance metrics of the ResNet50 model</em></p>
-          </div>
-          </div>
-          <div class="figure-3">
-          <div class="img-with-text">
-            <img src="../assets/img/project/figure-4.png" alt="">
-            <p><em><strong>Figure V:</strong> Test results and table of the ResNet50 model</em></p>
+          </details>
+
+          <h2>Team and limitations</h2>
+          <p>The project was built by Spica AI, a multidisciplinary healthcare-AI team of medical and engineering students that I founded and led; it reached the final of the Teknofest 2022 AI in Health Competition.</p>
+          <p>It is a competition prototype, not a clinical tool. The test set came from the same dataset as the training data, so validation on patient-level splits and external data would be needed before any clinical use.</p>
         </div>
-      </div>
-          <p>&nbsp; &nbsp;Different variations of ResNet, from the original to fully pre-activated, were used on ResNet50 so that the gradients can continue to flow without being blocked by shortcut connections to any previous layers [6]. The reason for using this approach is to enable the model to extract more features without memorization. Subsequently, we removed the classifier layers of the ResNet50 model, making it a pure feature extractor. This approach has been supported by many articles, stating that ResNet is a successful feature extractor. Then, the YOLOV4 classifier layers were used to complete the model. To combine these two models, we used the open-source neural network framework called darknet, written in the C language.</p>
-            <div class="img-with-text">
-              <img src="../assets/img/project/figure-6.png" alt="" class="responsive-img">
-              <p><em><strong>Figure VI:</strong> Different residual block variants of ResNet</em></p>
-          </div>
-          <p>&nbsp; &nbsp;The YOLOV4 classification layer was connected to the last convolutional layer of the ResNet50 model. We used the loss function of YOLOv4, which is based on classification, confidence, and IOU. This enabled the model to be trained more effectively for both classification and localization.</p>
-            <div class="img-with-text">
-              <img src="../assets/img/project/figure-7.png" alt="" class="responsive-img">
-              <p><em><strong>Figure VII:</strong> YOLOv4 loss function</em></p>
-          </div>
-          <p>&nbsp; &nbsp;After completing the architecture of our model with Resnet50 backbone and YOLOv4, the labeled data provided to us for model training was gathered by only taking the bounding box values from the Excel file. Later, the MBB coordinates were rescaled and adapted to the model for YOLO.</p>
-          <br>
-          <p>&nbsp; &nbsp;The organized data was divided into 80-20 for training and testing respectively. Additionally, since there was no label of &#39;0&#39; (no detection) in the organized data file, a portion of the test data was added with no detections in a 1/7 ratio.</p>
-          <br>
-          <p>&nbsp; &nbsp;When selecting hyperparameters for YOLOv4, various tests were performed in many different scenarios. The learning rate parameter was the most important parameter in these tests. Tests were performed with a learning rate of 0.1, then with 0.01, and finally with 0.01, 0.001, and 0.0001 for different training tests. After these tests, we decided that the most suitable parameter for our model was 0.001. Afterwards, we decided on the other parameters based on our research. The hyperparameter selection stage will continue until the day of the competition, and tests will be continuously performed during this process, and our model will be constantly updated. After determining the hyperparameters in our model, we proceeded to the training phase. The best weights during the model&#39;s training were saved every 1000 iterations. The loss and mAP graphs for the model can be seen in Figure VIII.</p>
-            <div class="img-with-text">
-              <img src="../assets/img/project/figure-8.png" alt="" class="responsive-img">
-              <p><em><strong>Figure VIII:</strong> YOLOv4 training mAP and training loss values</em></p>
-          </div>
-
-          <p>&nbsp; &nbsp;After training the model, the best weights obtained were tested and the mAP result we obtained was 80.73%. The detailed values of the test performed can be seen in Figure IX.</p>
-            <div class="img-with-text">
-              <img src="../assets/img/project/figure-9.png" alt="" class="responsive-img">
-              <p><em><strong>Figure IX:</strong> YOLOv4 training mAP and training loss values</em></p>
-          </div>
-          <p><strong>4.The datasets used in the experimentation and training phases </strong></p>
-          <br>
-          <p>&nbsp; &nbsp;Initially, we thoroughly examined the data provided to us by the Ministry of Health. The dataset provided by the Ministry of Health includes the computed tomography (CT) images of 1,182 individuals. There are a total of 357,405 slices in these images, of which 38,236 slices are marked and 5,348 consist of start/end slices. The start/end slices do not have coordinates.</p>
-          <br>
-          <p>&nbsp; &nbsp;The first shared dataset contains 17 different classes. Each of these classes contains a different number of CT slices. The abdominal aortic aneurysm class has 9009 slices, the acute pancreatitis class has 7121 slices, the acute appendicitis class has 5991 slices, the acute cholecystitis class has 5153 slices, the kidney stone class has 2042 slices, the gallbladder stone class has 1684 slices, the acute diverticulitis class has 1152 slices, the kidney-bladder class has 876 slices, the abdominal aorta class has 852 slices, the abdominal aortic dissection class has 814 slices, the ureter stone class has 726 slices, the colon class has 688 slices, the pancreas class has 632 slices, the gallbladder class has 594 slices, the appendix class has 468 slices, the appendicolith class has 359 slices, and the calcified diverticulum class has 75 slices.</p>
-            <div class="img-with-text">
-              <img src="../assets/img/project/figure-10.png" alt="" class="responsive-img">
-              <p><em><strong>Figure X:</strong> Data set distribution graph</em></p>
-          </div>
-          <p>&nbsp; &nbsp;As there are too many classes in this dataset, which could complicate the procedures we will perform, we made some changes to the dataset. We removed some classes and merged some others. The organized dataset contains 36,119 marked slices, of which 5,191 are start/end slices. This dataset contains 7 different classes. The &quot;no finding&quot; class has 4111 slices, the acute appendicitis class has 5991 slices, the acute cholecystitis class has 5153 slices, the acute pancreatitis class has 7121 slices, the kidney stone class has 2768 slices, the acute diverticulitis class has 1152 slices, and the aortic aneurysm class contains 9823 slices.</p>
-            <div class="img-with-text">
-              <img src="../assets/img/project/figure-11.png" alt="" class="responsive-img">
-              <p><em><strong>Figure XI:</strong> Edited dataset graph</em></p>
-          </div>
-          </div>
-          </div>
-
-
-          <div class="col-lg-4">
-            <div class="portfolio-info">
-              <h3>Project information</h3>
-              <ul>
-                <li><strong>Project Name</strong>: Computer Vision-based Disease Detection for the Abdominal Region</li>
-                <li><strong>Project Category</strong>: Deep Learning</li>
-                <li><strong>Project date</strong>: 01 July, 2022</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Portfolio Details Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong><span>iPortfolio</span></strong>
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/ -->
-      </div>
+      </article>
     </div>
-  </footer><!-- End  Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <nav class="cs-next" aria-label="More case studies">
+      <div class="container cs-next-grid">
+        <a href="../#work">
+          <span class="label">← Back</span>
+          <span class="title">All selected work</span>
+        </a>
+        <a class="next" href="../logistics-demand-forecasting-and-fleet-optimization/">
+          <span class="label">Next case study →</span>
+          <span class="title">Parcel demand forecasting and fleet cost optimisation</span>
+        </a>
+      </div>
+    </nav>
 
-  <!-- Vendor JS Files -->
-  <script src="../assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="../assets/vendor/aos/aos.js"></script>
-  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="../assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="../assets/vendor/typed.js/typed.min.js"></script>
-  <script src="../assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="../assets/vendor/php-email-form/validate.js"></script>
+  </main>
 
-  <!-- Template Main JS File -->
-  <script src="../assets/js/main.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Salih Enes Metin · Ankara, Türkiye</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/tutenstein" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.kaggle.com/tutenstein" target="_blank" rel="noopener">Kaggle</a></li>
+        <li><a href="mailto:metin.salihenes@gmail.com">Email</a></li>
+        <li><a href="#main">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
 
+  <script src="../assets/js/site.js" defer></script>
 </body>
-
 </html>

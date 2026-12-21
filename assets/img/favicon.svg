@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #101418; }
+    .fg { fill: #fafaf8; font: 700 26.5px Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: .01em; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #eceef1; }
+      .fg { fill: #0b0d10; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="16"/>
+  <text class="fg" x="32" y="41.5" text-anchor="middle">SM</text>
+</svg>

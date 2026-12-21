@@ -1,304 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title>Production-Line Object Tracking and Counting – Salih Enes Metin</title>
+  <meta name="description" content="Object tracking and counting on a factory line with MMTracking: a Faster R-CNN detector, a ResNet-50 ReID model and DeepSORT. MOTA 95.0%, IDF1 97.5%, all 36 objects counted.">
+  <meta name="author" content="Salih Enes Metin">
+  <link rel="canonical" href="https://tutenstein.github.io/product-line-object-tracking-with-mmtrack/">
+  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
 
-  
-
- <title>Product Line Object Tracking with mmtrack</title>
-
-
-
- <meta property="og:locale" content="en-US">
+  <meta property="og:type" content="article">
   <meta property="og:site_name" content="Salih Enes Metin">
-  <meta property="og:title" content="Computer Vision-based Disease Detection for the Abdominal Region">
-  
-  
-  <link rel="canonical" href="https://tutenstein.github.io/computer-vision-based-disease-detection-for-abdominal-region/">
-  <meta property="og:url" content="https://tutenstein.github.io/computer-vision-based-disease-detection-for-abdominal-region/">
-  
-  
-    <script type="application/ld+json">
-      {
-        "@context": "http://schema.org",
-        "@type": "Person",
-        "name": "Salih Enes Metin",
-        "url": "https://tutenstein.github.io",
-        "sameAs": null
-      }
-      </script>
-  
-  <link href="https://tutenstein.github.io/feed.xml" type="application/atom+xml" rel="alternate" title="Salih Enes Metin feed">
-  <meta content="A study on the use of artificial intelligence (AI) in medical image analysis is discussed in the project. Challenges in using AI for medical image analysis, including the need for large amounts of high-quality data and the complexity of the diagnostic process, are mentioned." name="description">
-  <meta content="Deep learning, abdomen, medical image analysis, artificial intelligence" name="keywords">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tutenstein.github.io/product-line-object-tracking-with-mmtrack/">
+  <meta property="og:title" content="Production-line object tracking and counting">
+  <meta property="og:description" content="Faster R-CNN + ReID + DeepSORT in MMTracking: MOTA 95.0%, IDF1 97.5%, every object counted.">
+  <meta property="og:image" content="https://tutenstein.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Favicons -->
-  <link rel="shortcut icon" type="image/x-icon" href="../assets/img/1679219322.ico">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 
-  <!-- Vendor CSS Files -->
-  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="../assets/css/style.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: iPortfolio
-  * Updated: Mar 10 2023 with Bootstrap v5.2.3
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-  <style>
-    .responsive-gif {
-        width: 100%;
-        height: auto;
-        max-width: 100%;
-        display: block;
-        margin: 0 auto;
-    }
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=JetBrains+Mono:wght@400..500&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="../assets/img/salih-enes.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Salih Enes Metin</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://github.com/tutenstein" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
-          <a href="https://medium.com/@salih.metin" target="_blank" rel="noopener noreferrer" class="medium"><i class="bx bxl-medium"></i></a>
-          <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Salih Enes Metin, home">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span>Salih Enes Metin</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-          <li><a href="../" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="../#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>CV</span></a></li>
-          <li><a href="../#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Projects</span></a></li>
-          <li><a href="../#blog" class="nav-link scrollto"><i class="bx bxs-archive"></i> <span>Blog</span></a></li>
-          <li><a href="../#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
-
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#products">Products</a></li>
+          <li><a href="../#skills">Skills</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#freelance">Freelance</a></li>
+          <li><a href="../#contact">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn--primary" href="../assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf">Download CV</a></li>
         </ul>
-      </nav><!-- .nav-menu -->
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="../assets/img/icons.svg#i-moon"></use></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="../assets/img/icons.svg#i-sun"></use></svg>
+      </button>
+      <a class="btn btn--secondary btn--sm header-cta" href="../assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf">
+        <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-download"></use></svg>CV
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="../assets/img/icons.svg#i-menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="../assets/img/icons.svg#i-close"></use></svg>
+      </button>
     </div>
-  </header><!-- End Header -->
+  </header>
 
   <main id="main">
-
-    <!-- ======= Breadcrumbs ======= -->
-    <section id="breadcrumbs" class="breadcrumbs">
+    <header class="cs-hero">
       <div class="container">
-
-        <div class="d-flex justify-content-between align-items-center">
-          <h2>Product Line Object Tracking with mmtrack</h2>
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li>Project Details</li>
-          </ol>
+        <ol class="breadcrumb">
+          <li><a href="../">Home</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li aria-current="page">Case study</li>
+        </ol>
+        <p class="kicker"><span>Computer vision</span><span class="dot" aria-hidden="true"></span><span>Teknology House</span><span class="dot" aria-hidden="true"></span><span>2024</span></p>
+        <h1>Production-line object tracking and counting</h1>
+        <p class="cs-lede">A system that tracks and counts products on a factory line: a Faster R-CNN detector and a re-identification model combined under DeepSORT in MMTracking, trained on a dataset I annotated from the line's own video during my machine-learning internship.</p>
+        <dl class="figures cs-figures">
+          <div><dt>MOTA</dt><dd>95.0%</dd></div>
+          <div><dt>IDF1</dt><dd>97.5%</dd></div>
+          <div><dt>HOTA</dt><dd>84.3</dd></div>
+          <div><dt>objects counted</dt><dd>36 / 36</dd></div>
+        </dl>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Machine Learning Engineer Intern, Teknology House (May–Jun 2024)</dd></div>
+          <div><dt>Data</dt><dd>Video of a production line carrying coconuts, labelled in Label Studio</dd></div>
+          <div><dt>Models</dt><dd>Faster R-CNN (ResNet-50), ResNet-50 ReID, DeepSORT</dd></div>
+          <div><dt>Stack</dt><dd>PyTorch, MMTracking, Label Studio</dd></div>
+        </dl>
+        <div class="cs-actions">
+          <a class="btn btn--secondary" href="https://github.com/tutenstein/product-line-object-tracking-with-mmtrack" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-github"></use></svg>View the code<svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-external"></use></svg></a>
         </div>
-
       </div>
-    </section><!-- End Breadcrumbs -->
+    </header>
 
-    <!-- ======= Portfolio Details Section ======= -->
-    <section id="portfolio-details" class="portfolio-details">
-      <div class="container">
+    <div class="cs-body">
+      <article class="container">
+        <div class="prose">
+          <figure>
+            <video src="../assets/media/tracking-demo.mp4" poster="../assets/media/tracking-demo-poster.jpg" width="600" height="338" autoplay muted loop playsinline controls preload="metadata" aria-describedby="demo-caption"></video>
+            <figcaption id="demo-caption"><strong>Tracking output on the test video.</strong> Every coconut keeps one ID as it moves along the line, and the counter in the corner goes up as objects cross the red line.</figcaption>
+          </figure>
 
-        <div class="row gy-4">
+          <h2>The problem</h2>
+          <p>Counting products on a moving line sounds simple, but a detector on its own sees the same item in many consecutive frames. A useful counter has to detect every object, keep a stable identity for it across frames and count each identity once; here it also had to count the objects by size.</p>
 
-          <div class="col-lg-8">
-            <div class="section-title">
-                <p><strong>Summary</strong></p>
+          <h2>Data</h2>
+          <p>The data was video from a fixed production line with coconuts passing through. I labelled it in Label Studio with a bounding box for every object and used the labels to train both the detector and the re-identification model.</p>
 
-                <p>&nbsp; &nbsp;This project focuses on the application of artificial intelligence for object tracking and counting on a product line using the MMTracking library. The project addresses challenges such as accurate object detection and tracking in a dynamic production environment. A video dataset capturing a fixed product line with coconuts passing through was used for this study. The project involved labeling the video data, training object detection and re-identification models, and implementing a tracking algorithm to count objects by size.</p>
-                <br>
-                <img src="../assets/img/result.gif" alt="Descriptive Alt Text" class="responsive-gif">
-                <br>
-                <p>&nbsp; &nbsp;The approach leverages deep learning models, specifically Faster R-CNN for object detection and DeepSORT for tracking, to achieve high accuracy in tracking and counting objects. The project demonstrates the potential of AI to enhance efficiency in industrial settings by providing real-time monitoring and analysis of production lines.</p>
-                <br>
-                <p><strong>1. Methods</strong></p>
-                
-                <ol>
-                  <li><strong>Faster R-CNN</strong><br />
-                  &nbsp; &nbsp; The Faster R-CNN model was chosen for its robust object detection capabilities. It uses a Region Proposal Network (RPN) to generate high-quality region proposals, which are then classified and refined. The model was trained using a dataset labeled with bounding boxes for each object, ensuring precise detection.</li>
-                  <li><strong>DeepSORT</strong><br />
-                  &nbsp; &nbsp; DeepSORT was employed for object tracking, utilizing a combination of Kalman filtering and a deep association metric to maintain object identities across frames. This method reduces identity switches and improves tracking accuracy, even in crowded scenes.</li>
-                </ol>
-                
-                <p><strong>2. Approaches&nbsp;</strong></p>
-                <br>
-                <p>&nbsp; &nbsp; The project began with the installation and configuration of the MMTracking library, followed by the resolution of installation errors. A comprehensive literature review was conducted to select the most suitable models and methods for the task. The video data was labeled using Label Studio, and the labeled data was processed to train the models.</p>
-                <br>
-                <p>&nbsp; &nbsp; The Faster R-CNN model was trained with a ResNet-50 backbone, and the re-identification model was trained using ResNet-50 with CrossEntropyLoss and TripletLoss. The models were integrated into the DeepSORT framework to enable effective tracking and counting of objects by size.</p>
-                <br>
-                <p><strong>3. Results and Review</strong></p>
+          <h2>Approach</h2>
+          <h3>Detection with Faster R-CNN</h3>
+          <p>Faster R-CNN with a ResNet-50 backbone was chosen for its robust detection. Its Region Proposal Network generates candidate regions, which are then classified and refined; trained on the labelled boxes, it gives the tracker precise detections to work with.</p>
+          <h3>Re-identification</h3>
+          <p>A ResNet-50 re-identification model, trained with cross-entropy and triplet loss, learns the appearance features the tracker uses to match the same object from one frame to the next.</p>
+          <h3>Tracking with DeepSORT</h3>
+          <p>DeepSORT combines Kalman-filter motion prediction with this deep association metric. That keeps identities stable across frames and reduces identity switches, even when objects are packed closely together.</p>
+          <h3>Putting it together</h3>
+          <p>Much of the setup work was in MMTracking itself: installing and configuring the library, resolving installation errors, and choosing the models and methods after a literature review. The detector, the ReID model and the tracker were then unified into a single inference pipeline that follows each object along the line and counts it by size.</p>
 
-      <p>&nbsp; &nbsp; The trained models demonstrated high accuracy in object detection and tracking. The following tables summarize the performance metrics obtained from tracking and counting coconuts in a product line using advanced computer vision techniques:</p>
-      <div style="display: flex; justify-content: space-between; gap: 20px;">
-
-        <div style="flex: 1;">
-          <div class="col-md-4 col-sm-6">
-          <h3>Tracking Performance</h3>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
-            <thead>
-              <tr style="background-color: #f2f2f2;">
-                <th style="border: 1px solid #ddd; padding: 8px;">Metric</th>
-                <th style="border: 1px solid #ddd; padding: 8px;">Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">HOTA</td><td style="border: 1px solid #ddd; padding: 8px;">84.305</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">DetA</td><td style="border: 1px solid #ddd; padding: 8px;">82.454</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">AssA</td><td style="border: 1px solid #ddd; padding: 8px;">86.44</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">DetRe</td><td style="border: 1px solid #ddd; padding: 8px;">87.39</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">DetPr</td><td style="border: 1px solid #ddd; padding: 8px;">86.593</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">AssRe</td><td style="border: 1px solid #ddd; padding: 8px;">91.103</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">AssPr</td><td style="border: 1px solid #ddd; padding: 8px;">88.949</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">LocA</td><td style="border: 1px solid #ddd; padding: 8px;">88.359</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">OWTA</td><td style="border: 1px solid #ddd; padding: 8px;">86.905</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">HOTA(0)</td><td style="border: 1px solid #ddd; padding: 8px;">95.897</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">LocA(0)</td><td style="border: 1px solid #ddd; padding: 8px;">87.25</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">HOTALocA(0)</td><td style="border: 1px solid #ddd; padding: 8px;">83.67</td></tr>
-            </tbody>
-          </table>
-        </div>
-        </div>
-
-        <div style="flex: 1;">
-          <div class="col-md-4 col-sm-6">
-          <h3>Counting Metrics</h3>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
-            <thead>
-              <tr style="background-color: #f2f2f2;">
-                <th style="border: 1px solid #ddd; padding: 8px;">Metric</th>
-                <th style="border: 1px solid #ddd; padding: 8px;">Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">Detections</td><td style="border: 1px solid #ddd; padding: 8px;">2633</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">Ground Truth Detections</td><td style="border: 1px solid #ddd; padding: 8px;">2609</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">Unique IDs</td><td style="border: 1px solid #ddd; padding: 8px;">36</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">Ground Truth IDs</td><td style="border: 1px solid #ddd; padding: 8px;">36</td></tr>
-            </tbody>
-          </table>
-        </div>
-        </div>
-
-        <div style="flex: 1;">
-          <div class="col-md-4 col-sm-6">
-          <h3>Overall Metrics</h3>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
-            <thead>
-              <tr style="background-color: #f2f2f2;">
-                <th style="border: 1px solid #ddd; padding: 8px;">Metric</th>
-                <th style="border: 1px solid #ddd; padding: 8px;">Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">IDF1</td><td style="border: 1px solid #ddd; padding: 8px;">97.5%</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">IDP</td><td style="border: 1px solid #ddd; padding: 8px;">97.0%</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">IDR</td><td style="border: 1px solid #ddd; padding: 8px;">97.9%</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">Recall (Rcll)</td><td style="border: 1px solid #ddd; padding: 8px;">98.0%</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">Precision (Prcn)</td><td style="border: 1px solid #ddd; padding: 8px;">97.1%</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">GT</td><td style="border: 1px solid #ddd; padding: 8px;">36</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">MT (Mostly Tracked)</td><td style="border: 1px solid #ddd; padding: 8px;">35</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">PT (Partially Tracked)</td><td style="border: 1px solid #ddd; padding: 8px;">0</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">ML (Mostly Lost)</td><td style="border: 1px solid #ddd; padding: 8px;">1</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">False Positives (FP)</td><td style="border: 1px solid #ddd; padding: 8px;">77</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">False Negatives (FN)</td><td style="border: 1px solid #ddd; padding: 8px;">53</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">ID Switches (IDs)</td><td style="border: 1px solid #ddd; padding: 8px;">1</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">Fragmentation (FM)</td><td style="border: 1px solid #ddd; padding: 8px;">1</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">MOTA</td><td style="border: 1px solid #ddd; padding: 8px;">95.0%</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">MOTP</td><td style="border: 1px solid #ddd; padding: 8px;">0.128</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">ID Switches (IDt)</td><td style="border: 1px solid #ddd; padding: 8px;">0</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">ID Ass. Errors (IDa)</td><td style="border: 1px solid #ddd; padding: 8px;">1</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">ID Merge Errors (IDm)</td><td style="border: 1px solid #ddd; padding: 8px;">0</td></tr>
-              <tr><td style="border: 1px solid #ddd; padding: 8px;">HOTA</td><td style="border: 1px solid #ddd; padding: 8px;">84.305</td></tr>
-            </tbody>
-          </table>
+          <h2>Results</h2>
+          <p>On the test video every one of the 36 objects was counted, with a single identity switch. The system produced 2,633 detections against 2,609 ground-truth boxes and tracked 35 of the 36 objects for most of their path.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+              <tbody>
+                <tr class="highlight"><td>MOTA</td><td class="num">95.0%</td></tr>
+                <tr><td>IDF1</td><td class="num">97.5%</td></tr>
+                <tr><td>HOTA</td><td class="num">84.3</td></tr>
+                <tr><td>Precision / recall</td><td class="num">97.1% / 98.0%</td></tr>
+                <tr><td>ID switches</td><td class="num">1</td></tr>
+                <tr><td>Objects counted / ground truth</td><td class="num">36 / 36</td></tr>
+              </tbody>
+            </table>
           </div>
-        </div>
+          <p class="table-caption"><strong>Table 1.</strong> Headline tracking and counting metrics on the test video.</p>
 
-      </div>
-
-      <p>&nbsp; &nbsp;These results demonstrate the accuracy and robustness of the tracking and counting system in a real-world product line scenario, highlighting its effectiveness in identifying and monitoring coconuts throughout the production process.</p>
-      <br>
-      <p><strong>4. Conclusion</strong></p>
-      <br>
-      <p>&nbsp; &nbsp; This project showcases the effective use of AI in industrial applications, particularly in object tracking and counting on production lines. The integration of MMTracking with deep learning models offers a scalable and adaptable solution for real-time monitoring and analysis, contributing to improved operational efficiency.</p>
-      <br
-      <p>&nbsp; &nbsp;You can see the project codes from <a href="https://github.com/tutenstein/product-line-object-tracking-with-mmtrack" target="_blank">here.</a></p>
-    </div>
-    </div>
-
-          <div class="col-lg-4">
-            <div class="portfolio-info">
-              <h3>Project information</h3>
-              <ul>
-                <li><strong>Project Name</strong>: Computer Vision-based Disease Detection for the Abdominal Region</li>
-                <li><strong>Project Category</strong>: Deep Learning</li>
-                <li><strong>Project date</strong>: 14 June, 2024</li>
-                <li><strong>Github</strong>: <a href="https://github.com/tutenstein/product-line-object-tracking-with-mmtrack" target="_blank">Link</a></li>
-              </ul>
+          <details>
+            <summary>Full evaluation output</summary>
+            <div class="details-body">
+              <div class="details-grid">
+                <div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th>HOTA metrics</th><th class="num">Value</th></tr></thead>
+                      <tbody>
+                  <tr><td>HOTA</td><td class="num">84.305</td></tr>
+                  <tr><td>DetA</td><td class="num">82.454</td></tr>
+                  <tr><td>AssA</td><td class="num">86.44</td></tr>
+                  <tr><td>DetRe</td><td class="num">87.39</td></tr>
+                  <tr><td>DetPr</td><td class="num">86.593</td></tr>
+                  <tr><td>AssRe</td><td class="num">91.103</td></tr>
+                  <tr><td>AssPr</td><td class="num">88.949</td></tr>
+                  <tr><td>LocA</td><td class="num">88.359</td></tr>
+                  <tr><td>OWTA</td><td class="num">86.905</td></tr>
+                  <tr><td>HOTA(0)</td><td class="num">95.897</td></tr>
+                  <tr><td>LocA(0)</td><td class="num">87.25</td></tr>
+                  <tr><td>HOTALocA(0)</td><td class="num">83.67</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th>Counting</th><th class="num">Value</th></tr></thead>
+                      <tbody>
+                  <tr><td>Detections</td><td class="num">2,633</td></tr>
+                  <tr><td>Ground-truth detections</td><td class="num">2,609</td></tr>
+                  <tr><td>Unique IDs</td><td class="num">36</td></tr>
+                  <tr><td>Ground-truth IDs</td><td class="num">36</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>CLEAR and identity metrics</th><th class="num">Value</th></tr></thead>
+                    <tbody>
+                  <tr><td>IDF1</td><td class="num">97.5%</td></tr>
+                  <tr><td>IDP</td><td class="num">97.0%</td></tr>
+                  <tr><td>IDR</td><td class="num">97.9%</td></tr>
+                  <tr><td>Recall</td><td class="num">98.0%</td></tr>
+                  <tr><td>Precision</td><td class="num">97.1%</td></tr>
+                  <tr><td>Ground-truth objects (GT)</td><td class="num">36</td></tr>
+                  <tr><td>Mostly tracked (MT)</td><td class="num">35</td></tr>
+                  <tr><td>Partially tracked (PT)</td><td class="num">0</td></tr>
+                  <tr><td>Mostly lost (ML)</td><td class="num">1</td></tr>
+                  <tr><td>False positives (FP)</td><td class="num">77</td></tr>
+                  <tr><td>False negatives (FN)</td><td class="num">53</td></tr>
+                  <tr><td>ID switches (IDs)</td><td class="num">1</td></tr>
+                  <tr><td>Fragmentations (FM)</td><td class="num">1</td></tr>
+                  <tr><td>MOTA</td><td class="num">95.0%</td></tr>
+                  <tr><td>MOTP</td><td class="num">0.128</td></tr>
+                  <tr><td>ID transfers (IDt)</td><td class="num">0</td></tr>
+                  <tr><td>ID ascends (IDa)</td><td class="num">1</td></tr>
+                  <tr><td>ID migrations (IDm)</td><td class="num">0</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
 
+          <h2>Takeaways</h2>
+          <p>On real production-line video, a fine-tuned detector, an appearance model and a motion-aware tracker were enough to count every object with one identity switch. Built on MMTracking, the same pipeline is a practical starting point for real-time monitoring on other lines.</p>
         </div>
-
-      </div>
-    </section><!-- End Portfolio Details Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong><span>iPortfolio</span></strong>
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/ -->
-      </div>
+      </article>
     </div>
-  </footer><!-- End  Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <nav class="cs-next" aria-label="More case studies">
+      <div class="container cs-next-grid">
+        <a href="../#work">
+          <span class="label">← Back</span>
+          <span class="title">All selected work</span>
+        </a>
+        <a class="next" href="../computer-vision-based-disease-detection-for-abdominal-region/">
+          <span class="label">Next case study →</span>
+          <span class="title">Disease detection in abdominal CT</span>
+        </a>
+      </div>
+    </nav>
 
-  <!-- Vendor JS Files -->
-  <script src="../assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="../assets/vendor/aos/aos.js"></script>
-  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="../assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="../assets/vendor/typed.js/typed.min.js"></script>
-  <script src="../assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="../assets/vendor/php-email-form/validate.js"></script>
+  </main>
 
-  <!-- Template Main JS File -->
-  <script src="../assets/js/main.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Salih Enes Metin · Ankara, Türkiye</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/tutenstein" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.kaggle.com/tutenstein" target="_blank" rel="noopener">Kaggle</a></li>
+        <li><a href="mailto:metin.salihenes@gmail.com">Email</a></li>
+        <li><a href="#main">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
 
+  <script src="../assets/js/site.js" defer></script>
 </body>
-
 </html>

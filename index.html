@@ -1,664 +1,867 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <!-- begin SEO -->
-  <meta name="google-site-verification" content="KfRGwuZ0hflYdO6faQhhCCqtDc53NDuGOYpj-SRGlmk" />
-
-
- <title>Salih Enes Metin</title>
- <link rel="icon" type="image/x-icon" href="assets/img/tab.png">
-
-
- <meta property="og:locale" content="en-US">
-  <meta property="og:site_name" content="Salih Enes Metin">
-  <meta property="og:title" content="Salih Enes Metin">
-  
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title>Salih Enes Metin – AI Engineer · Machine Learning, LLMs &amp; Computer Vision</title>
+  <meta name="description" content="AI engineer in Ankara building end-to-end machine learning systems: production LLM pipelines, forecasting and computer vision. Open to new roles, freelance projects and consulting.">
+  <meta name="author" content="Salih Enes Metin">
+  <meta name="google-site-verification" content="KfRGwuZ0hflYdO6faQhhCCqtDc53NDuGOYpj-SRGlmk">
   <link rel="canonical" href="https://tutenstein.github.io/">
+  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Salih Enes Metin">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://tutenstein.github.io/">
-  
-  
-    <script type="application/ld+json">
-      {
-        "@context": "http://schema.org",
-        "@type": "Person",
-        "name": "Salih Enes Metin",
-        "url": "https://tutenstein.github.io",
-        "sameAs": null
-      }
-      </script>
-  
-  
-      <!-- end SEO -->
-  <meta content="salih enes metin,salih metin personal, enes metin" name="keywords">
+  <meta property="og:title" content="Salih Enes Metin – AI Engineer">
+  <meta property="og:description" content="End-to-end machine learning across LLMs, computer vision and time-series forecasting, with the evaluation behind every result.">
+  <meta property="og:image" content="https://tutenstein.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Salih Enes Metin, AI Engineer – Machine Learning, LLMs and Computer Vision">
+  <meta property="profile:first_name" content="Salih Enes">
+  <meta property="profile:last_name" content="Metin">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Favicons -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=JetBrains+Mono:wght@400..500&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-
-
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Salih Enes Metin",
+    "url": "https://tutenstein.github.io/",
+    "image": "https://tutenstein.github.io/assets/img/salih-enes-metin.jpg",
+    "jobTitle": "AI Engineer",
+    "description": "AI engineer building end-to-end machine learning systems across computer vision, time-series forecasting and large language models.",
+    "email": "mailto:metin.salihenes@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Çukurova University" },
+      { "@type": "CollegeOrUniversity", "name": "Gazi University" }
+    ],
+    "knowsAbout": ["Machine learning", "Large language models", "Computer vision", "Time-series forecasting", "Deep learning", "Mixed-integer optimisation"],
+    "sameAs": [
+      "https://www.linkedin.com/in/salih-enes-metin/",
+      "https://github.com/tutenstein",
+      "https://www.kaggle.com/tutenstein",
+      "https://medium.com/@salih.metin"
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/salih-enes.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Salih Enes Metin</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://github.com/tutenstein" target="_blank" rel="noopener noreferrer" class="github"><i class="bx bxl-github"></i></a>
-          <a href="https://medium.com/@salih.metin" target="_blank" rel="noopener noreferrer" class="medium"><i class="bx bxl-medium"></i></a>
-          <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
-
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Salih Enes Metin, home">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span>Salih Enes Metin</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>CV</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
-          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#freelance">Freelance</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn--primary" href="assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf">Download CV</a></li>
         </ul>
-      </nav><!-- .nav-menu -->
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon"></use></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="assets/img/icons.svg#i-sun"></use></svg>
+      </button>
+      <a class="btn btn--secondary btn--sm header-cta" href="assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf">
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download"></use></svg>CV
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="assets/img/icons.svg#i-menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="assets/img/icons.svg#i-close"></use></svg>
+      </button>
     </div>
-  </header><!-- End Header -->
+  </header>
 
   <main id="main">
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
 
-        <div class="section-title">
-          <h2>About</h2>
-          <p>I am a Machine Learning Engineer specializing in computer vision and deep learning, with hands-on experience taking models from research to production. Over the past years, I've led and contributed to AI-driven projects across medical imaging, industrial object tracking, and behavior-informed modeling for EV charging systems. I am currently pursuing an MSc in Data Science at Gazi University.</p>
-          <br>
-          <p>I led the Spica AI team focused on healthcare, where we developed deep learning models and became finalists in the Teknofest Artificial Intelligence in Health Competition. I also mentored aspiring AI professionals through nonprofit initiatives, helping them gain essential skills in the field. </p>
-          <br>
-          <p>My passion lies in applying AI to solve real-world problems—whether through data analysis, predictive modeling, or developing innovative solutions in R&D. I am continuously expanding my skills in deep learning, transfer learning, and scalable AI systems, and I am eager to contribute to the continued growth and transformative potential of artificial intelligence.</p>
-        </div>
-        <div class="container-fluid">
-          <p><em><q>Most good programmers do programming not because they expect to get paid or get adulation by the public, but because it is fun to program.</q></em></p>
-          <p><em>-Linus Torvalds</em></p>
-        </div>
-        <div class="container-fluid">
-          <p><em><q>Do not let your fire go out, spark by irreplaceable spark in the hopeless swamps of the not-quite, the not-yet, and the not-at-all. Do not let the hero in your soul perish in lonely frustration for the life you deserved and have never been able to reach. The world you desire can be won. It exists.. it is real.. it is possible.. it's yours. </q></em></p>
-          <p><em>-Ayn Rand</em></p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to roles &amp; freelance work<span class="status-sep" aria-hidden="true"></span><span class="status-loc">Ankara, Türkiye</span></p>
+          <h1 id="hero-title">Salih Enes Metin</h1>
+          <p class="hero-role">AI Engineer – Machine Learning, LLMs &amp; Computer Vision</p>
+          <p class="hero-lede">I build end-to-end machine learning systems across computer vision, time-series forecasting and large language models, and I care most about rigorous evaluation: hold-out and rolling backtests, strong baselines and honest error analysis.</p>
+          <p class="hero-edu">MSc Data Science, Gazi University (in progress) · BSc Computer Engineering, Çukurova University</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#work">See selected work<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a>
+            <a class="btn btn--secondary" href="assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download"></use></svg>Download CV</a>
           </div>
-
-    </section><!-- End About Section -->
-
-<!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>CV</h2>
-          <a href="assets/docs/salih-enes-metin-cv.pdf" class="cv-download" download="Salih_Enes_Metin_CV.pdf">
-            <i class="bx bx-download"></i> Download CV
-          </a>
+          <ul class="hero-links" aria-label="Profiles and contact">
+            <li><a href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-linkedin"></use></svg>LinkedIn</a></li>
+            <li><a href="https://github.com/tutenstein" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-github"></use></svg>GitHub</a></li>
+            <li><a href="https://www.kaggle.com/tutenstein" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-kaggle"></use></svg>Kaggle</a></li>
+            <li><a href="https://medium.com/@salih.metin" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-medium"></use></svg>Medium</a></li>
+            <li><a href="mailto:metin.salihenes@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-mail"></use></svg>metin.salihenes@gmail.com</a></li>
+          </ul>
         </div>
+        <figure class="portrait">
+          <img src="assets/img/salih-enes-metin.jpg" width="450" height="600" alt="Salih Enes Metin" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
 
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Summary</h3>
-            <div class="resume-item pb-0">
-              <h4>Salih Enes Metin</h4>
-              <p><em>Machine Learning Engineer specializing in computer vision and deep learning, with hands-on
-                experience taking models from research to production. Delivered AI solutions across medical imaging
-                (Teknofest AI in Health finalist), industrial object tracking, and behavior-informed modeling for
-                EV charging systems. Proficient in PyTorch, TensorFlow, and OpenCV, with a proven ability to
-                integrate deep learning models into cross-platform products. Currently pursuing an MSc in Data
-                Science at Gazi University.
-                </em></p>
+    <!-- Highlights -->
+    <section class="section--tight" aria-label="Highlights">
+      <div class="container">
+        <ul class="metrics">
+          <li class="metric">
+            <span class="metric-value">40,000+</span>
+            <span class="metric-label">structured entries generated by a production LLM pipeline, with zero permanent failures</span>
+            <span class="metric-src">LLM pipeline · 2026</span>
+          </li>
+          <li class="metric">
+            <span class="metric-value">16.74%<small>WMAPE</small></span>
+            <span class="metric-label">hold-out error forecasting parcel demand across an 18-hub network; the optimised plan cut fleet cost by 21.5%</span>
+            <span class="metric-src"><a href="logistics-demand-forecasting-and-fleet-optimization/">Research paper · 2026</a></span>
+          </li>
+          <li class="metric">
+            <span class="metric-value">95.0%<small>MOTA</small></span>
+            <span class="metric-label">tracking products on factory video: all 36 objects counted, with a single ID switch</span>
+            <span class="metric-src"><a href="product-line-object-tracking-with-mmtrack/">Teknology House · 2024</a></span>
+          </li>
+          <li class="metric">
+            <span class="metric-value">80.73%<small>mAP</small></span>
+            <span class="metric-label">detecting seven acute abdominal conditions on CT, as a Teknofest AI in Health finalist</span>
+            <span class="metric-src"><a href="computer-vision-based-disease-detection-for-abdominal-region/">Teknofest · 2022</a></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">Machine learning, from research to production</h2>
+          <p>Case studies with the data, the method and the evaluation behind each result.</p>
+        </header>
+
+        <ul class="work-grid">
+          <li class="case" id="case-llm">
+            <p class="kicker"><span>LLMs</span><span class="dot" aria-hidden="true"></span><span>Freelance</span><span class="dot" aria-hidden="true"></span><span>2026</span></p>
+            <h3>Production LLM pipeline for structured data generation</h3>
+            <p class="case-desc">Benchmarked 10+ LLMs from Anthropic, OpenAI, Google and Moonshot on output quality, JSON-schema compliance and cost, then built the Python pipeline that ran the chosen model in production: Message Batches API, prompt caching, a SQLite ledger for exactly-once generation, automatic recovery batches and automated quality control.</p>
+            <dl class="figures">
+              <div><dt>structured entries</dt><dd>40,000+</dd></div>
+              <div><dt>LLMs benchmarked</dt><dd>10+</dd></div>
+              <div><dt>permanent failures</dt><dd>0</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tools">
+              <li class="tag">Python</li><li class="tag">Message Batches API</li><li class="tag">Prompt caching</li><li class="tag">JSON schema</li><li class="tag">SQLite</li><li class="tag">Automated QA</li>
+            </ul>
+            <div class="case-foot"><span class="case-note">Confidential client project</span></div>
+          </li>
+
+          <li class="case has-link">
+            <p class="kicker"><span>Forecasting</span><span class="dot" aria-hidden="true"></span><span>Optimisation</span><span class="dot" aria-hidden="true"></span><span>Teknofest 2026</span></p>
+            <h3><a href="logistics-demand-forecasting-and-fleet-optimization/">Parcel demand forecasting and fleet cost optimisation</a></h3>
+            <p class="case-desc">A recursive LightGBM (Tweedie) model forecasts lane-day parcel volume across an 18-hub line-haul network, tuned with 500 Optuna trials on a rolling backtest and compared with 15+ models and naive baselines. A mixed-integer program then turns the forecast into a least-cost week of contracted and spot vehicles.</p>
+            <dl class="figures">
+              <div><dt>hold-out WMAPE</dt><dd>16.74%</dd></div>
+              <div><dt>R² on hold-out</dt><dd>0.949</dd></div>
+              <div><dt>fleet cost vs best single-class plan</dt><dd>−21.5%</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tools">
+              <li class="tag">LightGBM</li><li class="tag">Optuna</li><li class="tag">PuLP / CBC</li><li class="tag">scikit-learn</li><li class="tag">pandas</li>
+            </ul>
+            <div class="case-foot"><a class="text-link" href="logistics-demand-forecasting-and-fleet-optimization/">Read the paper<svg class="icon icon-arrow" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a></div>
+          </li>
+
+          <li class="case has-link">
+            <p class="kicker"><span>Computer vision</span><span class="dot" aria-hidden="true"></span><span>Teknology House</span><span class="dot" aria-hidden="true"></span><span>2024</span></p>
+            <h3><a href="product-line-object-tracking-with-mmtrack/">Production-line object tracking and counting</a></h3>
+            <p class="case-desc">Annotated a custom dataset from factory video, trained a Faster R-CNN (ResNet-50) detector and a ResNet-50 re-identification model with cross-entropy and triplet loss, and combined them with DeepSORT in MMTracking to track and count products on the line.</p>
+            <dl class="figures">
+              <div><dt>MOTA</dt><dd>95.0%</dd></div>
+              <div><dt>IDF1</dt><dd>97.5%</dd></div>
+              <div><dt>objects counted</dt><dd>36 / 36</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tools">
+              <li class="tag">MMTracking</li><li class="tag">PyTorch</li><li class="tag">Faster R-CNN</li><li class="tag">DeepSORT</li><li class="tag">ReID</li><li class="tag">Label Studio</li>
+            </ul>
+            <div class="case-foot">
+              <a class="text-link" href="product-line-object-tracking-with-mmtrack/">Read the case study<svg class="icon icon-arrow" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a>
+              <a class="text-link" href="https://github.com/tutenstein/product-line-object-tracking-with-mmtrack" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-external"></use></svg></a>
+            </div>
+          </li>
+
+          <li class="case has-link">
+            <p class="kicker"><span>Medical imaging</span><span class="dot" aria-hidden="true"></span><span>Teknofest finalist</span><span class="dot" aria-hidden="true"></span><span>2022</span></p>
+            <h3><a href="computer-vision-based-disease-detection-for-abdominal-region/">Disease detection in abdominal CT</a></h3>
+            <p class="case-desc">Led the Spica AI team that built a YOLOv4 detector with a ResNet-50 backbone for seven acute abdominal conditions on contrasted and non-contrasted CT, trained on 36,000+ annotated slices through a memory-efficient DICOM data generator.</p>
+            <dl class="figures">
+              <div><dt>test mAP@0.5</dt><dd>80.73%</dd></div>
+              <div><dt>conditions detected</dt><dd>7</dd></div>
+              <div><dt>annotated slices</dt><dd>36k+</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tools">
+              <li class="tag">YOLOv4</li><li class="tag">ResNet-50</li><li class="tag">Darknet</li><li class="tag">DICOM</li><li class="tag">Team lead</li>
+            </ul>
+            <div class="case-foot"><a class="text-link" href="computer-vision-based-disease-detection-for-abdominal-region/">Read the case study<svg class="icon icon-arrow" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a></div>
+          </li>
+
+          <li class="case has-link">
+            <p class="kicker"><span>Computer vision</span><span class="dot" aria-hidden="true"></span><span>BSc thesis</span><span class="dot" aria-hidden="true"></span><span>2024</span></p>
+            <h3><a href="tez.pdf" target="_blank" rel="noopener">Hierarchical object detection for fish species</a></h3>
+            <p class="case-desc">A hierarchical MMDetection model (Faster R-CNN, ResNet-50, FPN) for fine-grained fish species detection on the Fishnet Open Images Database, where low visibility and class imbalance make flat classifiers struggle. Co-authored with Cansu Künar.</p>
+            <dl class="figures">
+              <div><dt>bbox mAP</dt><dd>0.220</dd></div>
+              <div><dt>baseline bbox mAP</dt><dd>0.102</dd></div>
+              <div><dt>images</dt><dd>86k+</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tools">
+              <li class="tag">MMDetection</li><li class="tag">Faster R-CNN</li><li class="tag">ResNet-50</li><li class="tag">FPN</li>
+            </ul>
+            <div class="case-foot"><a class="text-link" href="tez.pdf" target="_blank" rel="noopener">Read the thesis (PDF)<svg class="icon icon-arrow" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a></div>
+          </li>
+
+          <li class="case">
+            <p class="kicker"><span>Time series</span><span class="dot" aria-hidden="true"></span><span>Team project</span><span class="dot" aria-hidden="true"></span><span>2024</span></p>
+            <h3>Electricity market price forecasting</h3>
+            <p class="case-desc">Forecasting Türkiye's system marginal electricity price from EPİAŞ market data enriched with weather, solar, holiday and market features, comparing ARIMA/SARIMA, Random Forest, XGBoost, LightGBM, Gradient Boosting and LSTM. I built the data fetching, outlier handling, model training and Optuna tuning.</p>
+            <dl class="figures figures--2">
+              <div><dt>MAPE of the best model</dt><dd>9.27%</dd></div>
+              <div><dt>best model</dt><dd>Gradient Boosting</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tools">
+              <li class="tag">Python</li><li class="tag">Gradient Boosting</li><li class="tag">LightGBM</li><li class="tag">XGBoost</li><li class="tag">LSTM</li><li class="tag">SARIMA</li><li class="tag">Optuna</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3 class="more-title">Also</h3>
+        <ul class="mini-grid">
+          <li class="mini">
+            <h4>BIRADS and breast composition prediction</h4>
+            <p>Fine-tuned a ResNet-based model on TÜSEB screening mammography data to classify BIRADS category and breast composition.</p>
+          </li>
+          <li class="mini">
+            <h4>Q&amp;A bot for Çukurova Computer Engineering</h4>
+            <p>Word2vec-based question-answering bot for the department, with category-specific models.</p>
+            <a class="text-link" href="https://github.com/tutenstein/Cova_bot" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-external"></use></svg></a>
+          </li>
+          <li class="mini">
+            <h4>From Theory to Practice</h4>
+            <p>A Medium series that explains machine learning algorithms and applies them to common datasets: support vector machines, linear regression and Naive Bayes.</p>
+            <a class="text-link" href="https://medium.com/@salih.metin" target="_blank" rel="noopener">Read on Medium<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-external"></use></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section--alt" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title">Where I've worked</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="role">
+            <p class="role-when"><span>May 2026 – Dec 2026</span><span>Remote</span></p>
+            <div>
+              <h3>Freelance AI Engineer – LLM Data Generation Pipeline</h3>
+              <p class="role-org">Confidential client</p>
               <ul>
-                <li>Ankara, Türkiye</li>
+                <li>Benchmarked 10+ LLMs from Anthropic, OpenAI, Google and Moonshot on output quality, JSON-schema compliance and cost, and selected the production model from the results.</li>
+                <li>Built a Python production pipeline on the Message Batches API with prompt caching, a SQLite ledger for exactly-once generation and automatic retry/recovery batches; generated <strong>40,000+</strong> structured entries with zero permanent failures, well within budget.</li>
+                <li>Added automated quality control (schema checks, field-level content validation, reconciliation, a mocked-client test harness) so that every entry passed validation before release.</li>
               </ul>
             </div>
+          </li>
 
-            <h3 class="resume-title">Experience</h3>
-            <div class="resume-item">
-              <h4>AI Software Engineer &amp; R&amp;D Engineer</h4>
-              <p><em>Renpro, Ankara, Türkiye</em></p>
-              <h5>Jan 2025 - May 2026</h5>
-              <p>Designed and implemented AI-based solutions to improve the efficiency of electric vehicle (EV) charging station management systems. Developed behavior-informed machine learning models to support operational decision-making, training and fine-tuning deep learning models in PyTorch to adapt to changing user patterns. Built cross-platform mobile applications with Flutter (iOS and Android) delivering model-driven features to end users in real time, and contributed to Python backend services within a cross-functional R&amp;D team.</p>
+          <li class="role">
+            <p class="role-when"><span>Jan 2025 – May 2026</span><span>Ankara · On-site</span></p>
+            <div>
+              <h3>AI Software Engineer &amp; R&amp;D Engineer</h3>
+              <p class="role-org">Renpro</p>
+              <ul>
+                <li>Designed and implemented AI-based solutions to improve the efficiency of electric vehicle (EV) charging station management systems.</li>
+                <li>Developed behaviour-informed machine learning models to support operational decision-making; trained and fine-tuned deep learning models in PyTorch to adapt to changing user patterns.</li>
+                <li>Contributed to Python backend services and built cross-platform Flutter apps (iOS/Android) that deliver model-driven features to users in real time, in line with data-protection protocols.</li>
+              </ul>
             </div>
-            <div class="resume-item">
-              <h4>Machine Learning Engineer Intern</h4>
-              <p><em>Teknology House, Adana, Türkiye</em></p>
-              <h5>May 2024 - Jun 2024</h5>
-              <p>Developed an object tracking and counting system for a production line using the DeepSort algorithm; trained ReID and detection models in PyTorch and unified them into a single inference pipeline. Created and annotated a custom dataset for object tracking and feature extraction tasks.</p>
-            </div>
-            <div class="resume-item">
-              <h4>Software Developer Intern</h4>
-              <p><em>Arçelik, Istanbul, Türkiye</em></p>
-              <h5>Jul 2023 - Sep 2023</h5>
-              <p>Integrated an advanced data analysis dashboard into the AGV (Automated Guided Vehicle) Management System using C#, .NET Core, and Python.</p>
-            </div>
+          </li>
 
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>Master's Degree in Data Science</h4>
-              <h5>2026 - Present</h5>
-              <p><em>Gazi University, Ankara, Türkiye</em></p>
-              <p>Relevant coursework: Predictive Modeling in Data Science, Advanced Data Mining, Machine Learning, Time Series Analysis.</p>
+          <li class="role">
+            <p class="role-when"><span>May 2024 – Jun 2024</span><span>Adana</span></p>
+            <div>
+              <h3>Machine Learning Engineer Intern</h3>
+              <p class="role-org">Teknology House</p>
+              <ul>
+                <li>Built a production-line object tracking and counting system with MMTracking and DeepSORT: annotated a custom dataset, trained a Faster R-CNN (ResNet-50) detector and a ResNet-50 ReID model (cross-entropy + triplet loss), and unified them into one inference pipeline.</li>
+                <li>Achieved <strong>MOTA 95.0%</strong>, IDF1 97.5% and HOTA 84.3 on the test video, with all 36 objects counted correctly and a single ID switch.</li>
+              </ul>
+              <p class="role-link"><a class="text-link" href="product-line-object-tracking-with-mmtrack/">Case study<svg class="icon icon-arrow" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a></p>
             </div>
-            <div class="resume-item">
-              <h4>Bachelor's Degree in Computer Engineering</h4>
-              <h5>2019 - 2024</h5>
-              <p><em>Cukurova University, Adana, Türkiye</em></p>
-              <p>While studying at university, I joined several clubs, including the Community Volunteers Club, where I volunteered to help others, and engineering and team collaboration-focused clubs like IEEE. Additionally, I took on the role of Project Team Lead for a community established at school under the Huawei Student Developers program. For this community, I created a software entry training program for around 40-45 students and later helped them form teams to participate in competitions or projects. Moreover, I formed a team with two friends called <a href="https://www.linkedin.com/company/spica-ai/" target="_blank" rel="noopener noreferrer">Spica AI</a>. The team's goals were to develop original projects, pioneer works in artificial intelligence, focus on health applications in AI, and participate in competitions. With this team, we advanced to the final round of a Teknofest competition and completed numerous projects.</p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Certificates</h3>
-            <div class="resume-item">
-              <h4><a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=xr4t02lXD4" target="_blank" rel="noopener noreferrer">Introduction to Deep Learning with Keras</a></h4>
-              <p><em>BTK </em></p>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/6K8JUZKUEZAT" target="_blank" rel="noopener noreferrer">Deep Learning Specialization</a></h4>
-              <p><em>Coursera</em></p>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://www.credential.net/4da6d5ac-a54b-4f99-9169-1f0d56434780" target="_blank" rel="noopener noreferrer">TensorFlow Developer Certificate</a></h4>
-              <p><em>TensorFlow</em></p>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/3UQX8FB3BMF9" target="_blank" rel="noopener noreferrer">DeepLearning.AI TensorFlow Developer Professional Certificate</a></h4>
-              <p><em>Coursera</em></p>
-            </div>
-            <div class="resume-item">
-              <h4>Data Analysis</h4>
-              <p><em>Global AI Hub </em></p>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=mKEhv0GA2J" target="_blank" rel="noopener noreferrer">Introduction to Data Science with R</a></h4>
-              <p><em>BTK </em></p>
-            </div>
-            <h3 class="resume-title">Events</h3>
-            <div class="resume-item">
-              <h4><a href="./assets/img/events/startupweekend.jpg" target="_blank" rel="noopener noreferrer">Start Up Weekend for all</a></h4>
-              <h5>2019</h5>
-              <p><em>UNDP</em></p>
-              <p>In this event, held under the United Nations Development Programme, I had 48 hours to come up with an idea and form my own team. Afterwards, I developed this idea with my team. I discussed this idea with mentors and eventually made a presentation to impress the jury and gain support. It was a very useful and enjoyable experience for me.</p>
-            </div>
-            <div class="resume-item">
-              <h4>METU VTOL Competition</h4>
-              <h5>2022</h5>
-              <p><em>BOEING</em></p>
-              <p>As the SEAGUL team, we successfully passed the conceptual design report of the first stage in the METU VTOL 2022 competition, which was held for the sixth time under the sponsorship of Boeing, 27 teams from 15 different universities from 3 different countries were accepted to the competition and moved on to the next stage.</p>
-            </div>
-            <div class="resume-item">
-              <h4><a href="./assets/img/events/teknofest.jpg" target="_blank" rel="noopener noreferrer">Artificial Intelligence in Health Competition</a></h4>
-              <h5>2022</h5>
-              <p><em>Teknofest</em></p>
-              <p>As the leader of the Spica AI team, I led our project to become a finalist in the Teknofest Health Artificial Intelligence Competition, where we developed a system to detect seven different diseases in abdominal tomography images.</p>
-            </div>
+          </li>
 
-          </div>
+          <li class="role">
+            <p class="role-when"><span>Jul 2023 – Sep 2023</span><span>İstanbul · Hybrid</span></p>
+            <div>
+              <h3>Software Developer Intern</h3>
+              <p class="role-org">Arçelik</p>
+              <ul>
+                <li>Integrated a data-analysis dashboard into the AGV (Automated Guided Vehicle) Management System using C#, .NET Core and Python.</li>
+                <li>Developed the dashboard's Analyze page with .NET Core and C#, and used Python to process and visualise AGV error logs so that users could act on them.</li>
+              </ul>
+            </div>
+          </li>
 
-        </div>
-
+          <li class="role">
+            <p class="role-when"><span>Aug 2022 – Sep 2022</span><span>Adana</span></p>
+            <div>
+              <h3>Artificial Intelligence Intern</h3>
+              <p class="role-org">Çukurova Teknokent</p>
+            </div>
+          </li>
+        </ol>
       </div>
-    </section><!-- End Resume Section -->
+    </section>
 
-<!-- ======= Skills Section ======= -->
-<section id="skills" class="skills section-bg">
-  <div class="container">
-    <div class="section-title">
-      <h2>Skills</h2>
-    </div>
-    <div class="row skills-content">
-      <div class="col-lg-6" data-aos="fade-up">
-        <h3 class="skills-title">Technical</h3>
-        <ul class="skills-list">
-          <li><strong>Python:</strong> pandas, numpy, opencv, tensorflow, pytorch, keras</li>
-          <li><strong>Machine Learning & Deep Learning:</strong> CNN, RNN, LSTM, Transformers, Transfer Learning, Behavioral Prediction</li>
-          <li><strong>Computer Vision:</strong> object detection, object tracking, medical imaging, MMDetection, MMTracking, YOLO, Faster R-CNN, ResNet, FPN, DeepSort, ReID</li>
-          <li><strong>Data Analysis & Visualization:</strong> SQL, MSSQL, data dashboards</li>
-          <li><strong>Mobile & Web Development:</strong> Flutter (iOS/Android), C#, .NET Core, MVC architecture</li>
-          <li><strong>Dev Tools:</strong> Git, Google Colab, Jupyter Notebook</li>
-        </ul>
-      </div>
-      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-        <h3 class="skills-title">Professional</h3>
-        <ul class="skills-list">
-          <li>Analytical Thinking</li>
-          <li>Problem-Solving</li>
-          <li>Team Worker</li>
-          <li>Strong Communication</li>
-          <li>Innovative</li>
-          <li>Leadership</li>
-          <li>Project Management</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-    <!-- End Skills Section -->
-
-
-
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
+    <!-- Products -->
+    <section class="section" id="products" aria-labelledby="products-title">
       <div class="container">
+        <header class="section-head section-head--row">
+          <p class="eyebrow">Independent products</p>
+          <h2 id="products-title">Designed, built and shipped on my own</h2>
+          <p>Seven websites and nine iOS and Android apps, from data pipelines to store releases. All of them are live.</p>
+          <div class="section-head-aside filters" role="group" aria-label="Filter products" data-filter-bar hidden>
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All<span class="count">16</span></button>
+            <button class="filter" type="button" data-filter="web" aria-pressed="false">Websites<span class="count">7</span></button>
+            <button class="filter" type="button" data-filter="app" aria-pressed="false">Apps<span class="count">9</span></button>
+          </div>
+        </header>
 
-        <div class="section-title">
-          <h2>Portfolio</h2>
+        <ul class="product-grid">
+          <li class="product" data-kind="web">
+            <a class="product-media" href="https://uksponsorlist.co.uk/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/uksponsorlist.png" alt="" width="1024" height="626" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>Website</span><span class="dot" aria-hidden="true"></span><span>United Kingdom</span></p>
+              <h3><a href="https://uksponsorlist.co.uk/" target="_blank" rel="noopener">UK Sponsor List</a></h3>
+              <p>Skilled Worker visa guide with a searchable register of 125k+ licensed sponsors, a cost calculator and city and occupation filters.</p>
+              <p class="product-tech">Data kept fresh by a Python ETL job on a Linux single-board computer that applies the register's daily changes to Firestore.</p>
+              <ul class="store-links">
+                <li><a href="https://uksponsorlist.co.uk/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"></use></svg>Visit site</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="https://apps.apple.com/us/app/uk-sponsor-list/id6751124418?platform=iphone" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/uksponsorlist-app.png" alt="" width="473" height="1024" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Visa jobs</span></p>
+              <h3>UK Sponsor List</h3>
+              <p>App for the licensed sponsor register: search, favourites, saved searches, a cost calculator and alerts.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/us/app/uk-sponsor-list/id6751124418?platform=iphone" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.qlumenora.uk_sponsor_list" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="web">
+            <a class="product-media" href="https://blaljuslistan.se/en/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/blaljuslistan.png" alt="" width="1024" height="540" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>Website</span><span class="dot" aria-hidden="true"></span><span>Sweden</span></p>
+              <h3><a href="https://blaljuslistan.se/en/" target="_blank" rel="noopener">Blåljuslistan</a></h3>
+              <p>Live incidents across Sweden: police, traffic and SMHI weather warnings collected from open data, with a map, filters, search and “near me”, in Swedish and English.</p>
+              <ul class="store-links">
+                <li><a href="https://blaljuslistan.se/en/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"></use></svg>Visit site</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="https://apps.apple.com/app/id6826638225" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/blaljuslistan-app.jpg" alt="" width="473" height="1027" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Sweden</span></p>
+              <h3>Blåljuslistan app</h3>
+              <p>Companion app for blaljuslistan.se: accidents, fires, rescue operations, traffic disruptions and SMHI weather warnings across Sweden on a list and a map, with “near me” and place alerts.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/app/id6826638225" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=se.blaljuslistan.app" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="web">
+            <a class="product-media" href="https://varsellisten.com/en/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/varsellisten.png" alt="" width="1024" height="540" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>Website</span><span class="dot" aria-hidden="true"></span><span>Norway</span></p>
+              <h3><a href="https://varsellisten.com/en/" target="_blank" rel="noopener">Varsellisten</a></h3>
+              <p>Norway's incidents in one live feed: police log, road traffic, MET and NVE warnings and emergency alerts, by municipality and road, in Norwegian and English.</p>
+              <ul class="store-links">
+                <li><a href="https://varsellisten.com/en/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"></use></svg>Visit site</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="web">
+            <a class="product-media" href="https://advarselslisten.dk/en/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/advarselslisten.png" alt="" width="1024" height="540" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>Website</span><span class="dot" aria-hidden="true"></span><span>Denmark</span></p>
+              <h3><a href="https://advarselslisten.dk/en/" target="_blank" rel="noopener">Advarselslisten</a></h3>
+              <p>Fires, accidents and police notices in Denmark as they happen: 112 call-outs, police updates and DMI warnings on a live map, in Danish and English.</p>
+              <ul class="store-links">
+                <li><a href="https://advarselslisten.dk/en/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"></use></svg>Visit site</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="web">
+            <a class="product-media" href="https://teoria-koe.fi/en/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/teoria-koe.png" alt="" width="1024" height="540" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>Website</span><span class="dot" aria-hidden="true"></span><span>Finland</span></p>
+              <h3><a href="https://teoria-koe.fi/en/" target="_blank" rel="noopener">teoria-koe.fi</a></h3>
+              <p>Guide to the Finnish theory test and driving licence in Finnish, Swedish and English: pass marks, booking, licence exchange and road signs, checked against Traficom's instructions.</p>
+              <ul class="store-links">
+                <li><a href="https://teoria-koe.fi/en/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"></use></svg>Visit site</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="finnishRoadSigns/" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/teoriakoe-app.png" alt="" width="473" height="1027" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Education</span></p>
+              <h3><a href="finnishRoadSigns/">Teoriakoe FI</a></h3>
+              <p>Finnish driving theory test prep: all 373 road signs, 989 practice questions with traffic images, a mock exam built to the official structure and a Play &amp; Learn city, in English, Finnish and Swedish.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/app/id6821930495" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=fi.roadsigns.finnish_road_signs" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+                <li><a href="finnishRoadSigns/">Website</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="mikado/" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/mikado-app.jpg" alt="" width="473" height="1025" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Puzzle game</span></p>
+              <h3><a href="mikado/">Mikado</a></h3>
+              <p>Wood stick puzzle game: pull the golden Mikado out of the pile in as few moves as you can. 210 levels in 14 chapters, each one proven solvable, with a boss pile at the end of every chapter.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/app/id6843095894" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.tutenstein.mikado" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+                <li><a href="mikado/">Website</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="orbit-hop/" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/orbaroo-app.jpg" alt="" width="473" height="1025" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Arcade game</span></p>
+              <h3><a href="orbit-hop/">Orbaroo</a></h3>
+              <p>One-tap arcade game: a little space roo leaps from orbit to orbit across 8 zones, with Perfect landings, combos, Fever mode and 30 unlockable skins.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/app/id6842401077" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.tutenstein.orbithop" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+                <li><a href="orbit-hop/">Website</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="yudum/" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/sippals-app.jpg" alt="" width="473" height="1027" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Health</span></p>
+              <h3><a href="yudum/">Sip Pals</a></h3>
+              <p>Water tracker and drink reminder: a smiling cup that fills as you drink, gentle reminders, routines, streaks, a Home Screen widget and Apple Watch logging.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/app/id6843340609" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.tutenstein.yudum" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+                <li><a href="yudum/">Website</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="cargoSimulator/" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/cargo-simulator-app.jpg" alt="" width="473" height="1027" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Management game</span></p>
+              <h3><a href="cargoSimulator/">Cargo Simulator</a></h3>
+              <p>Cozy management game: run a neighbourhood parcel branch, unload the morning truck, sort parcels, serve the counter and send couriers out to grow the branch.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/us/app/cargo-simulator/id6822068783" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.tutenstein.cargosimulator" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+                <li><a href="cargoSimulator/">Website</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="web">
+            <a class="product-media" href="https://insolvencylist.co.uk/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/insolvencylist.png" alt="" width="1024" height="460" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>Website</span><span class="dot" aria-hidden="true"></span><span>United Kingdom</span></p>
+              <h3><a href="https://insolvencylist.co.uk/" target="_blank" rel="noopener">Insolvency List</a></h3>
+              <p>Live UK insolvency register: liquidations, administrations and CVAs from Companies House and The Gazette, filterable by industry and region.</p>
+              <ul class="store-links">
+                <li><a href="https://insolvencylist.co.uk/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"></use></svg>Visit site</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="web">
+            <a class="product-media" href="https://ukstudentsponsors.co.uk/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/ukstudentsponsors.png" alt="" width="1024" height="467" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>Website</span><span class="dot" aria-hidden="true"></span><span>United Kingdom</span></p>
+              <h3><a href="https://ukstudentsponsors.co.uk/" target="_blank" rel="noopener">UK Student Sponsors</a></h3>
+              <p>Student visa hub: 1,300+ licensed sponsors, a fee calculator, city guides and daily Home Office register updates.</p>
+              <ul class="store-links">
+                <li><a href="https://ukstudentsponsors.co.uk/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"></use></svg>Visit site</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="https://apps.apple.com/us/app/uk-student-visa-sponsors/id6795089634" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/ukstudentvisa-app.png" alt="" width="473" height="1024" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Education</span></p>
+              <h3>UK Student Visa Sponsors</h3>
+              <p>Student visa companion: search the licensed student sponsor register, estimate visa fees, IHS and maintenance funds, with a step-by-step guide and FAQs.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/us/app/uk-student-visa-sponsors/id6795089634" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.qlumenora.uk_student_sponsor_app" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="product" data-kind="app">
+            <a class="product-media product-media--phone" href="https://apps.apple.com/us/app/world-museums-guide-map/id6789893888" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/portfolio/free-museums-app.png" alt="" width="473" height="1024" loading="lazy" decoding="async">
+            </a>
+            <div class="product-body">
+              <p class="kicker"><span>iOS &amp; Android</span><span class="dot" aria-hidden="true"></span><span>Travel</span></p>
+              <h3>World Museums</h3>
+              <p>Discover free museums worldwide: browse by country, a map view, favourites and offline country downloads.</p>
+              <ul class="store-links">
+                <li><a href="https://apps.apple.com/us/app/world-museums-guide-map/id6789893888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"></use></svg>App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.qlumenora.free_museums" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-play"></use></svg>Google Play</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Skills</p>
+          <h2 id="skills-title">Tools I use in real projects</h2>
+          <p>Only what I have used in the work on this page.</p>
+        </header>
+        <ul class="skills">
+          <li class="skill-group">
+            <h3>Machine learning</h3>
+            <ul class="chips">
+              <li class="chip">scikit-learn</li><li class="chip">XGBoost</li><li class="chip">LightGBM</li><li class="chip">Optuna</li><li class="chip">statsmodels (ARIMA/SARIMA)</li><li class="chip">time-series forecasting</li><li class="chip">cross-validation &amp; backtesting</li><li class="chip">MILP optimisation (PuLP, OR-Tools)</li><li class="chip">pandas</li><li class="chip">NumPy</li>
+            </ul>
+          </li>
+          <li class="skill-group">
+            <h3>Deep learning &amp; computer vision</h3>
+            <ul class="chips">
+              <li class="chip">PyTorch</li><li class="chip">TensorFlow / Keras</li><li class="chip">CNNs</li><li class="chip">LSTM</li><li class="chip">transfer learning</li><li class="chip">fine-tuning</li><li class="chip">OpenCV</li><li class="chip">MMDetection</li><li class="chip">MMTracking</li><li class="chip">YOLO</li><li class="chip">Faster R-CNN</li><li class="chip">ResNet</li><li class="chip">DeepSORT / ReID</li><li class="chip">medical imaging (DICOM)</li>
+            </ul>
+          </li>
+          <li class="skill-group">
+            <h3>LLMs &amp; generative AI</h3>
+            <ul class="chips">
+              <li class="chip">Anthropic, OpenAI and Gemini APIs</li><li class="chip">prompt engineering</li><li class="chip">structured (JSON) outputs</li><li class="chip">Batch APIs</li><li class="chip">prompt caching</li><li class="chip">multi-model benchmarking</li><li class="chip">automated output validation</li>
+            </ul>
+          </li>
+          <li class="skill-group">
+            <h3>Languages</h3>
+            <ul class="chips">
+              <li class="chip">Python</li><li class="chip">SQL (MSSQL, SQLite)</li><li class="chip">C#</li><li class="chip">Dart</li>
+            </ul>
+          </li>
+          <li class="skill-group">
+            <h3>Engineering</h3>
+            <ul class="chips">
+              <li class="chip">Git</li><li class="chip">Linux &amp; cron</li><li class="chip">Jupyter</li><li class="chip">pytest</li><li class="chip">Firebase / Firestore</li><li class="chip">Flutter (Web, iOS, Android)</li><li class="chip">.NET Core</li><li class="chip">REST API integration</li><li class="chip">ETL pipelines</li>
+            </ul>
+          </li>
+          <li class="skill-group">
+            <h3>AI-native development</h3>
+            <ul class="chips">
+              <li class="chip">Claude, daily</li><li class="chip">AI-assisted refactoring</li><li class="chip">test writing</li><li class="chip">code review</li><li class="chip">LLM-assisted prototyping</li><li class="chip">documentation</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- About, education, recognition -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">A little more about me</h2>
+        </header>
+
+        <div class="about">
+          <div class="about-text">
+            <p>I'm an AI engineer with a Computer Engineering degree from Çukurova University, and I'm now doing an MSc in Data Science at Gazi University in Ankara. My work spans <strong>computer vision, time-series forecasting and large language models</strong>, and it usually runs end to end: data and annotation, models and evaluation, and the product around them.</p>
+            <p>I care most about evaluation that holds up: hold-out and rolling backtests, strong baselines and honest error analysis. I enjoy turning research papers into working prototypes, and I write my projects up so the numbers can be checked.</p>
+            <p>Outside paid work I founded and led <strong>Spica AI</strong>, a healthcare-AI team of medical and engineering students that reached the Teknofest AI in Health final, and I mentored learners in around ten Global AI Hub bootcamps.</p>
+            <p>I work AI-natively, using LLM coding assistants such as Claude every day for design, implementation, testing and review, while keeping the engineering decisions and code quality in my own hands.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>Ankara, Türkiye</dd></div>
+            <div><dt>Focus</dt><dd>Machine learning, LLMs, computer vision, forecasting</dd></div>
+            <div><dt>Studying</dt><dd>MSc Data Science, Gazi University</dd></div>
+            <div><dt>Open to</dt><dd>AI/ML engineering, data science and AI software roles; <a href="#freelance">freelance projects and consulting</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:metin.salihenes@gmail.com">metin.salihenes@gmail.com</a></dd></div>
+          </dl>
         </div>
 
-        <ul id="portfolio-flters">
-          <li data-filter="*" class="filter-active">All</li>
-          <li data-filter=".filter-project">Projects</li>
-          <li data-filter=".filter-web">Websites</li>
-          <li data-filter=".filter-app">Apps</li>
+        <div class="columns">
+          <div>
+            <h3 class="col-title">Education</h3>
+            <ul class="list">
+              <li>
+                <h4>MSc in Data Science</h4>
+                <p class="meta">Gazi University · 2026 – present</p>
+                <p>Coursework: Predictive Modeling in Data Science, Advanced Data Mining, Machine Learning, Time Series Analysis.</p>
+              </li>
+              <li>
+                <h4>BSc in Computer Engineering</h4>
+                <p class="meta">Çukurova University · 2019 – 2024</p>
+                <p>Thesis: <a href="tez.pdf" target="_blank" rel="noopener">Development of a hierarchical object detection model</a>, advised by Assoc. Prof. Dr. Serkan Kartal.</p>
+              </li>
+            </ul>
+
+            <h3 class="col-title spaced">Leadership &amp; community</h3>
+            <ul class="list">
+              <li>
+                <h4>Founder and team lead, <a href="https://www.linkedin.com/company/spica-ai/" target="_blank" rel="noopener">Spica AI</a></h4>
+                <p class="meta">2021 – 2026</p>
+                <p>Built a multidisciplinary healthcare-AI team of medical and engineering students: defined roles, ran internal training on machine learning and deep learning, and reached the Teknofest AI in Health final.</p>
+              </li>
+              <li>
+                <h4>Volunteer mentor, Global AI Hub</h4>
+                <p class="meta">Feb 2023 – Jan 2024</p>
+                <p>Mentored learners in nearly ten AI and data-science bootcamps of this Switzerland-based nonprofit, whose 2023 programme reached 105,000+ participants.</p>
+              </li>
+              <li>
+                <h4>Project team lead, Huawei Student Developers</h4>
+                <p class="meta">Çukurova University</p>
+                <p>Designed an introductory software training programme for 40–45 students and mentored teams entering competitions. Active IEEE member.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="col-title">Recognition</h3>
+            <ul class="list">
+              <li>
+                <h4>Finalist, Teknofest AI in Health Competition<span class="badge">2022</span></h4>
+                <p class="meta">Teknofest 2022 Karadeniz</p>
+                <p>Abdominal CT disease detection with the Spica AI team. <a href="assets/img/events/teknofest.jpg" target="_blank" rel="noopener">Certificate</a></p>
+              </li>
+              <li>
+                <h4>Top 9% of 364 teams, Datathon 2024<span class="badge">2024</span></h4>
+                <p class="meta">BTK Akademi, Google &amp; Türkiye Entrepreneurship Foundation</p>
+                <p>575 participants; predicted applicants' evaluation scores from programme application data.</p>
+              </li>
+              <li>
+                <h4>Conceptual design stage passed, METU VTOL<span class="badge">2022</span></h4>
+                <p class="meta">Boeing-sponsored competition · SEAGUL team</p>
+              </li>
+              <li>
+                <h4>Startup Weekend for All<span class="badge">2019</span></h4>
+                <p class="meta">UNDP · Techstars Startup Weekend</p>
+                <p>Formed a team around an idea and pitched it to a jury after a weekend of mentoring. <a href="assets/img/events/startupweekend.jpg" target="_blank" rel="noopener">Certificate</a></p>
+              </li>
+            </ul>
+
+            <h3 class="col-title spaced">Certifications</h3>
+            <ul class="list list--compact">
+              <li><a href="https://certify.sbs.ox.ac.uk/e4d697ce-4ef1-4003-8d4e-84e9f3ca7346" target="_blank" rel="noopener">AI and Digital Transformation in Government</a><span class="meta">University of Oxford · 2026</span></li>
+              <li><a href="https://certify.sbs.ox.ac.uk/775582c8-2307-42b1-a2c5-c3d839a0392e" target="_blank" rel="noopener">AI, Justice, and the Rule of Law</a><span class="meta">University of Oxford · 2026</span></li>
+              <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/6K8JUZKUEZAT" target="_blank" rel="noopener">Deep Learning Specialization</a><span class="meta">DeepLearning.AI · Coursera · 2023</span></li>
+              <li><a href="https://www.credential.net/4da6d5ac-a54b-4f99-9169-1f0d56434780" target="_blank" rel="noopener">TensorFlow Developer Certificate</a><span class="meta">TensorFlow · 2023</span></li>
+              <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/3UQX8FB3BMF9" target="_blank" rel="noopener">TensorFlow Developer Specialization</a><span class="meta">DeepLearning.AI · Coursera · 2023</span></li>
+              <li><a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=xr4t02lXD4" target="_blank" rel="noopener">Introduction to Deep Learning with Keras</a><span class="meta">BTK Akademi</span></li>
+              <li><span class="item">Data Analysis</span><span class="meta">Global AI Hub</span></li>
+              <li><a href="https://www.btkakademi.gov.tr/portal/certificate/validate?certificateId=mKEhv0GA2J" target="_blank" rel="noopener">Introduction to Data Science with R</a><span class="meta">BTK Akademi</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Freelance & consulting -->
+    <section class="section section--alt" id="freelance" aria-labelledby="freelance-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Work with me</p>
+          <h2 id="freelance-title">Freelance projects and consulting</h2>
+          <p>I take on freelance projects and consulting work in machine learning and LLMs, from checking whether an idea is feasible to building a system that runs in production. Remote, in English or Turkish.</p>
+        </header>
+
+        <ul class="services">
+          <li class="service">
+            <span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-braces"></use></svg></span>
+            <h3>LLM pipelines and automation</h3>
+            <p>Turn documents and data into structured, validated output at scale. I compare models on your own examples for quality, schema compliance and cost, then build the batch pipeline with retries, automated quality checks and cost control.</p>
+            <p class="service-example"><span>Example</span><a href="#case-llm">40,000+ structured entries generated for a client, with zero permanent failures</a></p>
+          </li>
+          <li class="service">
+            <span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-trend"></use></svg></span>
+            <h3>Forecasting and optimisation</h3>
+            <p>Demand, price or volume forecasts checked with rolling backtests against strong baselines, and optimisation models that turn the forecast into a plan for capacity, fleet or cost.</p>
+            <p class="service-example"><span>Example</span><a href="logistics-demand-forecasting-and-fleet-optimization/">Parcel network: 16.74% WMAPE, and a fleet plan 21.5% below the cheapest single-class option</a></p>
+          </li>
+          <li class="service">
+            <span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-scan"></use></svg></span>
+            <h3>Computer vision</h3>
+            <p>Object detection, tracking and counting on images and video, from dataset annotation to training and evaluation on your own footage. Medical-imaging prototypes on CT and mammography as well.</p>
+            <p class="service-example"><span>Example</span><a href="product-line-object-tracking-with-mmtrack/">Factory line: 95.0% MOTA, with all 36 objects counted correctly</a></p>
+          </li>
+          <li class="service">
+            <span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"></use></svg></span>
+            <h3>Web and mobile data products</h3>
+            <p>Websites and iOS and Android apps built around a data pipeline: scheduled ETL jobs, a Firebase back end and Flutter clients, through to release on the App Store and Google Play.</p>
+            <p class="service-example"><span>Example</span><a href="#products">Seven websites and nine apps of my own, all live</a></p>
+          </li>
         </ul>
 
-        <div class="row portfolio-container">
-
-          <!-- Projects -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-project">
-            <div class="divider-wrapper divider-one" onclick="window.open('assets/docs/hierarchical-fish-detection.pdf', '_blank')" style="cursor:pointer">
-              <h5>Hierarchical Object Detection for Fish Species Classification</h5>
-              <p>Hierarchical computer vision models on the Fishnet Open Images Database for accurate fish species detection under low-visibility and class imbalance — aimed at commercial fishing and marine resource management. <a href="assets/docs/hierarchical-fish-detection.pdf" target="_blank" rel="noopener noreferrer">Read Paper</a></p>
-            </div>
+        <div class="engage">
+          <div>
+            <h3 class="col-title">Ways to work together</h3>
+            <ul class="formats">
+              <li><h4>Consulting</h4><p>Focused help when you need a decision: a feasibility check, choosing a model or LLM provider, designing the evaluation, or reviewing an existing pipeline.</p></li>
+              <li><h4>Proof of concept</h4><p>A working prototype on your data to test an idea before you commit to a full build.</p></li>
+              <li><h4>End-to-end project</h4><p>From requirements to production, with a baseline and an evaluation metric agreed at the start.</p></li>
+            </ul>
           </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-project">
-            <div class="divider-wrapper divider-six" onclick="location.href='./logistics-demand-forecasting-and-fleet-optimization'" style="cursor:pointer">
-              <h5>Demand Forecasting and Mixed-Fleet Cost Optimization for a Parcel Line-Haul Network</h5>
-              <p>LightGBM demand forecasting across an 18-hub Turkish line-haul network (16.7% WMAPE), coupled to a MILP that plans a week of contracted and spot vehicles 21.5% below the best single-class alternative. <a href="./logistics-demand-forecasting-and-fleet-optimization">Read Paper</a></p>
-            </div>
+          <div>
+            <h3 class="col-title">How a project runs</h3>
+            <ol class="steps">
+              <li><h4>Intro call</h4><p>We go through the problem, the data you have and what a good result looks like.</p></li>
+              <li><h4>Written proposal</h4><p>Approach, evaluation metric, milestones and price, agreed before any work starts.</p></li>
+              <li><h4>Build and review</h4><p>Regular updates with results you can check against the agreed metric.</p></li>
+              <li><h4>Handover</h4><p>Code, documentation and the evaluation behind every number, so your team can run and extend it.</p></li>
+            </ol>
           </div>
+        </div>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-project">
-            <div class="divider-wrapper divider-two" onclick="location.href='./computer-vision-based-disease-detection-for-abdominal-region'" style="cursor:pointer">
-              <h5>Computer Vision-based Disease Detection for the Abdominal Region</h5>
-              <p>CT-based model combining YOLO and ResNet for seven abdominal emergency conditions. Finalist in the Teknofest AI in Health Competition (2022). <a href="./computer-vision-based-disease-detection-for-abdominal-region">Read More</a></p>
-            </div>
+        <div class="freelance-cta">
+          <div>
+            <h3>Have a project in mind?</h3>
+            <p>Send a short note with what you want to achieve, the data you have and your timeline, and I’ll get back to you with how I can help.</p>
           </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-project">
-            <div class="divider-wrapper divider-three">
-              <h5>BIRADS Category and Breast Composition Prediction in Screening Mammography</h5>
-              <p>ResNet fine-tuned on TÜSEB screening mammography data for BIRADS category and breast composition classification.</p>
-            </div>
+          <div class="freelance-cta-actions">
+            <a class="btn btn--primary" href="mailto:metin.salihenes@gmail.com?subject=Project%20enquiry&amp;body=What%20I%20want%20to%20achieve%3A%0A%0AData%20I%20have%3A%0A%0ATimeline%3A%0A"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-mail"></use></svg>Email me about a project</a>
+            <a class="btn btn--secondary" href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-linkedin"></use></svg>Message on LinkedIn</a>
           </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-project">
-            <div class="divider-wrapper divider-four" onclick="location.href='./product-line-object-tracking-with-mmtrack'" style="cursor:pointer">
-              <h5>Product Line Object Tracking with mmtrack</h5>
-              <p>Object tracking and counting on a production line with MMTracking — detection and tracking in a dynamic industrial setting. <a href="./product-line-object-tracking-with-mmtrack">Read More</a></p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-project">
-            <div class="divider-wrapper divider-five" onclick="location.href='https://github.com/tutenstein/Cova_bot'" style="cursor:pointer">
-              <h5>Cukurova University CENG Q&amp;A BOT</h5>
-              <p>Word2vec-based Q&amp;A bot for Çukurova University Computer Engineering, with category-specific models. <a href="https://github.com/tutenstein/Cova_bot">Read More</a></p>
-            </div>
-          </div>
-
-          <!-- Websites -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="work-card">
-              <a href="https://teoria-koe.fi/en/" target="_blank" rel="noopener noreferrer" class="work-card-media">
-                <img src="assets/img/portfolio/teoria-koe.png" alt="teoria-koe.fi website" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">Website</span>
-                <h5><a href="https://teoria-koe.fi/en/" target="_blank" rel="noopener noreferrer">teoria-koe.fi</a></h5>
-                <p>Guide to the Finnish theory test and driving licence in Finnish, Swedish and English — pass marks, booking, licence exchange and road signs, checked against Traficom’s instructions.</p>
-                <a href="https://teoria-koe.fi/en/" target="_blank" rel="noopener noreferrer" class="work-link">Visit site →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="work-card">
-              <a href="https://blaljuslistan.se/en/" target="_blank" rel="noopener noreferrer" class="work-card-media">
-                <img src="assets/img/portfolio/blaljuslistan.png" alt="Blåljuslistan website" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">Website</span>
-                <h5><a href="https://blaljuslistan.se/en/" target="_blank" rel="noopener noreferrer">Blåljuslistan</a></h5>
-                <p>Live incidents across Sweden — police, traffic and SMHI weather warnings collected from open data, with a map, filters, search and “near me” in Swedish and English.</p>
-                <a href="https://blaljuslistan.se/en/" target="_blank" rel="noopener noreferrer" class="work-link">Visit site →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="work-card">
-              <a href="https://varsellisten.com/en/" target="_blank" rel="noopener noreferrer" class="work-card-media">
-                <img src="assets/img/portfolio/varsellisten.png" alt="Varsellisten website" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">Website</span>
-                <h5><a href="https://varsellisten.com/en/" target="_blank" rel="noopener noreferrer">Varsellisten</a></h5>
-                <p>Norway’s incidents in one live feed — police log, road traffic, MET and NVE warnings and emergency alerts, by municipality and road, in Norwegian and English.</p>
-                <a href="https://varsellisten.com/en/" target="_blank" rel="noopener noreferrer" class="work-link">Visit site →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="work-card">
-              <a href="https://advarselslisten.dk/en/" target="_blank" rel="noopener noreferrer" class="work-card-media">
-                <img src="assets/img/portfolio/advarselslisten.png" alt="Advarselslisten website" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">Website</span>
-                <h5><a href="https://advarselslisten.dk/en/" target="_blank" rel="noopener noreferrer">Advarselslisten</a></h5>
-                <p>Fires, accidents and police notices in Denmark as they happen — 112 call-outs, police updates and DMI warnings on a live map, in Danish and English.</p>
-                <a href="https://advarselslisten.dk/en/" target="_blank" rel="noopener noreferrer" class="work-link">Visit site →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="work-card">
-              <a href="https://uksponsorlist.co.uk/" target="_blank" rel="noopener noreferrer" class="work-card-media">
-                <img src="assets/img/portfolio/uksponsorlist.png" alt="UK Sponsor List website" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">Website</span>
-                <h5><a href="https://uksponsorlist.co.uk/" target="_blank" rel="noopener noreferrer">UK Sponsor List</a></h5>
-                <p>Skilled Worker visa guide with a searchable register of 125k+ licensed sponsors, cost calculator, and city/occupation filters.</p>
-                <a href="https://uksponsorlist.co.uk/" target="_blank" rel="noopener noreferrer" class="work-link">Visit site →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="work-card">
-              <a href="https://ukstudentsponsors.co.uk/" target="_blank" rel="noopener noreferrer" class="work-card-media">
-                <img src="assets/img/portfolio/ukstudentsponsors.png" alt="UK Student Sponsors website" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">Website</span>
-                <h5><a href="https://ukstudentsponsors.co.uk/" target="_blank" rel="noopener noreferrer">UK Student Sponsors</a></h5>
-                <p>Student visa hub: 1,300+ licensed sponsors, fee calculator, city guides, and daily Home Office registry updates.</p>
-                <a href="https://ukstudentsponsors.co.uk/" target="_blank" rel="noopener noreferrer" class="work-link">Visit site →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="work-card">
-              <a href="https://insolvencylist.co.uk/" target="_blank" rel="noopener noreferrer" class="work-card-media">
-                <img src="assets/img/portfolio/insolvencylist.png" alt="Insolvency List website" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">Website</span>
-                <h5><a href="https://insolvencylist.co.uk/" target="_blank" rel="noopener noreferrer">Insolvency List</a></h5>
-                <p>Live UK insolvency register — liquidations, administrations and CVAs from Companies House &amp; The Gazette, filterable by industry and region.</p>
-                <a href="https://insolvencylist.co.uk/" target="_blank" rel="noopener noreferrer" class="work-link">Visit site →</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Apps -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="work-card work-card-app">
-              <a href="./mikado/" class="work-card-media work-card-media-phone">
-                <img src="assets/img/portfolio/mikado-app.jpg" alt="Mikado: Wood Stick Puzzle game" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">App</span>
-                <h5><a href="./mikado/">Mikado</a></h5>
-                <p>Wood stick puzzle game — pull the golden Mikado out of the pile in as few moves as you can. 210 levels in 14 chapters, each adding a new twist, with a boss pile at the end of every chapter.</p>
-                <div class="work-store-links">
-                  <a href="https://apps.apple.com/app/id6843095894" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=com.tutenstein.mikado" target="_blank" rel="noopener noreferrer">Google Play</a>
-                  <a href="./mikado/">Website</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="work-card work-card-app">
-              <a href="./orbit-hop/" class="work-card-media work-card-media-phone">
-                <img src="assets/img/portfolio/orbaroo-app.jpg" alt="Orbaroo: Planet Hopper game" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">App</span>
-                <h5><a href="./orbit-hop/">Orbaroo</a></h5>
-                <p>One-tap arcade game — a little space roo leaps from orbit to orbit across 8 zones, with Perfect landings, combos, Fever mode and 30 unlockable skins.</p>
-                <div class="work-store-links">
-                  <a href="https://apps.apple.com/app/id6842401077" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=com.tutenstein.orbithop" target="_blank" rel="noopener noreferrer">Google Play</a>
-                  <a href="./orbit-hop/">Website</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="work-card work-card-app">
-              <a href="./yudum/" class="work-card-media work-card-media-phone">
-                <img src="assets/img/portfolio/sippals-app.jpg" alt="Sip Pals: Cute Water Tracker app" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">App</span>
-                <h5><a href="./yudum/">Sip Pals</a></h5>
-                <p>Cute water tracker and drink reminder — a smiling cup that fills as you drink, gentle reminders, routines, streaks, a Home Screen widget and Apple Watch logging.</p>
-                <div class="work-store-links">
-                  <a href="https://apps.apple.com/app/id6843340609" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=com.tutenstein.yudum" target="_blank" rel="noopener noreferrer">Google Play</a>
-                  <a href="./yudum/">Website</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="work-card work-card-app">
-              <a href="https://blaljuslistan.se/" target="_blank" rel="noopener noreferrer" class="work-card-media work-card-media-phone">
-                <img src="assets/img/portfolio/blaljuslistan-app.jpg" alt="Blåljuslistan mobile app" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">App</span>
-                <h5><a href="https://blaljuslistan.se/" target="_blank" rel="noopener noreferrer">Blåljuslistan</a></h5>
-                <p>Companion app for blaljuslistan.se — accidents, fires, rescue operations, traffic disruptions and SMHI weather warnings across Sweden on a list and a map, with “near me” and place alerts.</p>
-                <div class="work-store-links">
-                  <a href="https://apps.apple.com/app/id6826638225" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=se.blaljuslistan.app" target="_blank" rel="noopener noreferrer">Google Play</a>
-                  <a href="https://blaljuslistan.se/" target="_blank" rel="noopener noreferrer">Website</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="work-card work-card-app">
-              <a href="./finnishRoadSigns/" class="work-card-media work-card-media-phone">
-                <img src="assets/img/portfolio/teoriakoe-app.png" alt="Teoriakoe FI mobile app" class="img-fluid">
-              </a>
-              <div class="work-card-body">
-                <span class="work-tag">App</span>
-                <h5><a href="./finnishRoadSigns/">Teoriakoe FI</a></h5>
-                <p>Finnish driving theory test prep — all 373 road signs, 989 practice questions with traffic images, a mock exam built to the official structure and a Play &amp; Learn city, in English, Finnish and Swedish.</p>
-                <div class="work-store-links">
-                  <a href="https://apps.apple.com/app/id6821930495" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=fi.roadsigns.finnish_road_signs" target="_blank" rel="noopener noreferrer">Google Play</a>
-                  <a href="./finnishRoadSigns/">Website</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="work-card work-card-app">
-              <div class="work-card-media work-card-media-phone">
-                <img src="assets/img/portfolio/uksponsorlist-app.png" alt="UK Sponsor List mobile app" class="img-fluid">
-              </div>
-              <div class="work-card-body">
-                <span class="work-tag">App</span>
-                <h5>UK Sponsor List</h5>
-                <p>iOS &amp; Android app for the licensed sponsor register — search, favorites, saved searches, cost calculator and alerts.</p>
-                <div class="work-store-links">
-                  <a href="https://apps.apple.com/us/app/uk-sponsor-list/id6751124418?platform=iphone" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=com.qlumenora.uk_sponsor_list" target="_blank" rel="noopener noreferrer">Google Play</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="work-card work-card-app">
-              <div class="work-card-media work-card-media-phone">
-                <img src="assets/img/portfolio/free-museums-app.png" alt="World Museums mobile app" class="img-fluid">
-              </div>
-              <div class="work-card-body">
-                <span class="work-tag">App</span>
-                <h5>World Museums</h5>
-                <p>Discover free museums worldwide — browse by country, map view, favorites and offline country downloads.</p>
-                <div class="work-store-links">
-                  <a href="https://apps.apple.com/us/app/world-museums-guide-map/id6789893888" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=com.qlumenora.free_museums" target="_blank" rel="noopener noreferrer">Google Play</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="work-card work-card-app">
-              <div class="work-card-media work-card-media-phone">
-                <img src="assets/img/portfolio/ukstudentvisa-app.png" alt="UK Student Visa Sponsors mobile app" class="img-fluid">
-              </div>
-              <div class="work-card-body">
-                <span class="work-tag">App</span>
-                <h5>UK Student Visa Sponsors</h5>
-                <p>Student visa companion — search the licensed student sponsor register, estimate visa fees, IHS and maintenance funds, plus a step-by-step guide and FAQs.</p>
-                <div class="work-store-links">
-                  <a href="https://apps.apple.com/us/app/uk-student-visa-sponsors/id6795089634" target="_blank" rel="noopener noreferrer">App Store</a>
-                  <a href="https://play.google.com/store/apps/details?id=com.qlumenora.uk_student_sponsor_app" target="_blank" rel="noopener noreferrer">Google Play</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
-    </section><!-- End Portfolio Section -->
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--tight" id="contact" aria-labelledby="contact-title">
       <div class="container">
-
-        <div class="section-title">
-          <h2>Contact</h2>
-        </div>
-
-        <div class="row" data-aos="fade-in">
-
-          <div class="col-lg-5 d-flex align-items-stretch">
-            <div class="info">
-
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
-                <p>metin.salihenes@gmail.com</p>
-              </div>
-            </div>
-
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Let's talk</h2>
+            <p>I'm open to AI/ML engineering, data science and AI software roles in Ankara, İstanbul or remote, and to freelance projects and consulting. Email or LinkedIn is the quickest way to reach me.</p>
           </div>
-
-          <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
-            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-              <div class="row">
-                <div class="form-group col-md-6">
-                  <label for="name">Your Name</label>
-                  <input type="text" name="name" class="form-control" id="name" required>
-                </div>
-                <div class="form-group col-md-6">
-                  <label for="name">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email" required>
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="name">Subject</label>
-                <input type="text" class="form-control" name="subject" id="subject" required>
-              </div>
-              <div class="form-group">
-                <label for="name">Message</label>
-                <textarea class="form-control" name="message" rows="10" required></textarea>
-              </div>
-              <div class="my-3">
-                <div class="loading">Loading</div>
-                <div class="error-message"></div>
-                <div class="sent-message">Your message has been sent. Thank you!</div>
-              </div>
-              <div class="text-center"><button type="submit">Send Message</button></div>
-            </form>
+          <div class="contact-actions">
+            <a class="btn btn--inverse" href="mailto:metin.salihenes@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-mail"></use></svg>Email<span>metin.salihenes@gmail.com</span></a>
+            <a class="btn btn--outline-inverse" href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-linkedin"></use></svg>LinkedIn<span>salih-enes-metin</span></a>
+            <a class="btn btn--outline-inverse" href="assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download"></use></svg>CV<span>English · PDF</span></a>
+            <a class="btn btn--outline-inverse" href="assets/docs/salih-enes-metin-cv-tr.pdf" download="Salih_Enes_Metin_Ozgecmis.pdf" hreflang="tr" lang="tr"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download"></use></svg>Özgeçmiş<span>Türkçe · PDF</span></a>
           </div>
-
         </div>
-
       </div>
-    </section><!-- End Contact Section -->
+    </section>
 
-  </main><!-- End #main -->
+  </main>
 
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong><span>iPortfolio</span></strong>
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/ -->
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Salih Enes Metin · Ankara, Türkiye</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/tutenstein" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.kaggle.com/tutenstein" target="_blank" rel="noopener">Kaggle</a></li>
+        <li><a href="https://medium.com/@salih.metin" target="_blank" rel="noopener">Medium</a></li>
+        <li><a href="#main">Back to top ↑</a></li>
+      </ul>
     </div>
-  </footer><!-- End  Footer -->
+  </footer>
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  <script src="assets/js/site.js" defer></script>
 </body>
-
 </html>

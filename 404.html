@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <title>Page not found – Salih Enes Metin</title>
+  <meta name="description" content="This page does not exist. Go to the portfolio of Salih Enes Metin, AI engineer.">
+  <meta name="author" content="Salih Enes Metin">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=JetBrains+Mono:wght@400..500&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Salih Enes Metin, home">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span>Salih Enes Metin</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/#products">Products</a></li>
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#freelance">Freelance</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn--primary" href="/assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf">Download CV</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"></use></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"></use></svg>
+      </button>
+      <a class="btn btn--secondary btn--sm header-cta" href="/assets/docs/salih-enes-metin-cv.pdf" download="Salih_Enes_Metin_CV.pdf">
+        <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-download"></use></svg>CV
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="/assets/img/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container not-found">
+      <p class="code">404</p>
+      <h1>This page doesn’t exist</h1>
+      <p>The link may be out of date, or the address may be mistyped.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/">Go to the home page</a>
+        <a class="btn btn--secondary" href="/#work">See selected work</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Salih Enes Metin · Ankara, Türkiye</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/salih-enes-metin/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/tutenstein" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.kaggle.com/tutenstein" target="_blank" rel="noopener">Kaggle</a></li>
+        <li><a href="mailto:metin.salihenes@gmail.com">Email</a></li>
+        <li><a href="#main">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
