@@ -59,6 +59,16 @@
     if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange); else systemDark.addListener(onSystemChange);
   }
 
+  // Email links: the address is not in the HTML, so bots that read the page source don't find it.
+  // It is put together on the first hover, focus, touch or click. Without JavaScript the link goes to
+  // the contact section, where the address is written out in words.
+  const address = ['metin.salihenes', 'gmail.com'].join(String.fromCharCode(64));
+  document.querySelectorAll('a[data-mail]').forEach((link) => {
+    const query = link.dataset.mail ? '?' + link.dataset.mail : '';
+    const setAddress = () => { link.href = 'mailto:' + address + query; };
+    ['pointerover', 'pointerdown', 'touchstart', 'focus', 'click'].forEach((type) => link.addEventListener(type, setAddress, { passive: true }));
+  });
+
   // Home page: mark the navigation link of the section in view.
   const links = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
   const sections = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
