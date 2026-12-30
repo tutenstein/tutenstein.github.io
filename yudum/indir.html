@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8f4ff">
+<meta name="robots" content="noindex">
+<title>Yudum: Sevimli Su İçme Takibi</title>
+<meta name="description" content="Su iç, bardağın gülümsesin! Yudum'u telefonuna indir.">
+<meta property="og:title" content="Yudum: Sevimli Su İçme Takibi">
+<meta property="og:description" content="Su iç, bardağın gülümsesin!">
+<meta property="og:image" content="https://play-lh.googleusercontent.com/pcsb/AEecphY3fgd88zzo0ntP3nldY6qlPamA8S19XRV0tgqT-NmSPmVb3bez8lGCuRAavHh7291N_vtFFdLXzlgjOp8jZ3pKeuhRKQ=s0-br30">
+<style>
+  html, body { margin: 0; }
+  #yudum {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 32px 24px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #e8f4ff linear-gradient(160deg, #eaf6ff 0%, #f3e9ff 55%, #ffeef3 100%);
+    color: #2c3e58;
+    font-family: ui-rounded, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  #yudum img { width: 112px; height: 112px; border-radius: 26px; object-fit: cover; }
+  #yudum h1 { margin: 20px 0 6px; font-size: 30px; line-height: 1.15; font-weight: 750; color: #3a6fd8; }
+  #yudum p { margin: 0; max-width: 32ch; font-size: 17px; color: #4b5b74; }
+  #yudum .dugmeler { width: 100%; max-width: 340px; margin-top: 28px; display: grid; gap: 12px; }
+  #yudum .dugme {
+    display: block;
+    padding: 17px 20px;
+    border-radius: 999px;
+    background: #3a6fd8;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  #yudum .dugme:active { background: #2f5cb8; }
+  #yudum .dugme:focus-visible { outline: 3px solid #2c3e58; outline-offset: 3px; }
+  #yudum .yardim { margin-top: 24px; font-size: 14px; }
+  #yudum [hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<main id="yudum">
+  <img src="https://play-lh.googleusercontent.com/pcsb/AEecphY3fgd88zzo0ntP3nldY6qlPamA8S19XRV0tgqT-NmSPmVb3bez8lGCuRAavHh7291N_vtFFdLXzlgjOp8jZ3pKeuhRKQ=w240-h240-rw" alt="" onerror="this.hidden=true">
+  <h1 id="y-baslik">Yudum</h1>
+  <p id="y-slogan">Su iç, bardağın gülümsesin!</p>
+  <div class="dugmeler">
+    <a class="dugme" id="y-play" href="https://play.google.com/store/apps/details?id=com.tutenstein.yudum">Google Play'den indir</a>
+    <a class="dugme" id="y-apple" href="#" hidden>App Store'dan indir</a>
+  </div>
+  <p class="yardim" id="y-yardim" hidden>Açılmadı mı? Sağ üstteki menüden sayfayı tarayıcıda aç.</p>
+</main>
+
+<script>
+(function () {
+  // ---- AYARLAR ----
+  // App Store linkini tırnakların arasına yapıştır. Boş kalırsa App Store düğmesi görünmez.
+  var APP_STORE = "";
+  var PAKET = "com.tutenstein.yudum";
+  // -----------------
+
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  // Instagram, Facebook vb. uygulamaların kendi içindeki tarayıcı
+  var uygulamaIci = /Instagram|FBAN|FBAV|FB_IAB|; wv\)/i.test(ua);
+
+  var web = "https://play.google.com/store/apps/details?id=" + PAKET;
+  // Play Store uygulamasını doğrudan açan Android bağlantısı
+  var intent = "intent://play.google.com/store/apps/details?id=" + PAKET +
+    "#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.vending;" +
+    "S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+
+  function el(id) { return document.getElementById(id); }
+  var play = el("y-play"), apple = el("y-apple"), yardim = el("y-yardim");
+
+  if (!/^tr/i.test(navigator.language || "tr")) {
+    document.documentElement.lang = "en";
+    document.title = "Sip Pals: Cute Water Tracker";
+    el("y-baslik").textContent = "Sip Pals";
+    el("y-slogan").textContent = "Drink water, make your cup smile!";
+    play.textContent = "Get it on Google Play";
+    apple.textContent = "Download on the App Store";
+    yardim.textContent = "Didn't open? Use the menu at the top right to open this page in your browser.";
+  }
+
+  if (APP_STORE) { apple.href = APP_STORE; apple.hidden = false; }
+  if (android) { play.href = intent; apple.hidden = true; }
+  if (ios && APP_STORE) { play.hidden = true; }
+  if (uygulamaIci) { yardim.hidden = false; }
+
+  // Kendiliğinden açmayı ziyaret başına bir kez dene; geri dönen kişi düğmeyi görsün.
+  try {
+    if (sessionStorage.getItem("yudum-denendi")) return;
+    sessionStorage.setItem("yudum-denendi", "1");
+  } catch (e) {}
+
+  if (android && uygulamaIci) {
+    // Gizli çerçeve: Instagram bağlantıyı tanımazsa hata ekranı çıkmaz, düğme yerinde kalır.
+    var cerceve = document.createElement("iframe");
+    cerceve.style.display = "none";
+    cerceve.src = intent;
+    document.body.appendChild(cerceve);
+  } else if (android) {
+    location.href = intent;
+  } else if (ios && APP_STORE) {
+    location.href = APP_STORE;
+  }
+})();
+</script>
+
+</body>
+</html>
